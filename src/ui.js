@@ -16,6 +16,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Âge de SOCIDA, recalculé chaque année à partir de sa création */
+const AGE = new Date().getFullYear() - 1974;
+$$('[data-age]').forEach(e => { e.textContent = AGE; });
+$$('[data-agecount]').forEach(e => { e.dataset.count = AGE; });
 const SP = "https://www.socida-ci.com/storage/public/";
 const SERVICES = [
   { k: 'vl', wide: true, t: 'Véhicules légers', p: 'Berlines, SUV et pick-ups Renault, Suzuki, Isuzu et Geely, neufs, avec garantie constructeur.',
@@ -446,7 +450,7 @@ function frame(now) {
   let name = 'Abidjan, la nuit', idx = 1, prog = 0;
   const tc = clamp(t);
   if (y < M.showTop - M.vh * .5) {
-    const ch = [[0, 'Abidjan, la nuit'], [.1, 'Le Plateau'], [.29, 'Le boulevard'], [.45, 'La route'], [.64, 'Marcory']];
+    const ch = [[0, 'Depuis 1974'], [.1, 'Le Plateau'], [.29, 'Le boulevard'], [.45, 'La route'], [.64, 'Marcory']];
     for (let i = 0; i < ch.length; i++) if (tc >= ch[i][0]) { idx = i + 1; name = ch[i][1]; prog = remap(tc, ch[i][0], ch[i + 1] ? ch[i + 1][0] : 1); }
   } else {
     let cur = M.secs[0];

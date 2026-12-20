@@ -17,7 +17,7 @@ Après chaque modification, régénérez `index.html` avec : `node build.mjs`
 ## Les images (toutes réelles)
 - **Abidjan** : photos de Wikimedia Commons sous licence libre. Les crédits s'affichent en bas du site.
   - « Le Plateau depuis le Pont ADO » et « Boulevard Jean-Baptiste Mockey », « Abidjan depuis le Liva Novotel » : Edison McCullen, CC BY 4.0
-  - « Abidjan la nuit 4, 5, 6 » : Hermannkass, CC BY-SA 4.0
+  - « Abidjan la nuit 5, 6 » : Hermannkass, CC BY-SA 4.0
 - **Véhicules** : photos officielles publiées sur suzuki-ci.com, geely.ci et renault-ci.com (sites des marques distribuées par SOCIDA). Pour une mise en ligne publique, faites valider leur usage par SOCIDA.
 - Les images sont chargées directement depuis ces sites et ne sont pas copiées dans le dossier. Si un site change une adresse, l'image correspondante disparaîtra.
 

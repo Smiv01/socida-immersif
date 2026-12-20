@@ -18,8 +18,8 @@ const RN = 'https://www.renault-ci.com/CountriesData/Cote_dIvoire/images/cars/HE
 /* Plans du récit : [début apparition, pleinement visible, début disparition, disparu]
    zoom : échelle de départ → d'arrivée ; pan : décalage en % (x0,y0 → x1,y1) */
 const SCENES = [
-  { src: WM('Le Plateau depuis le Pont ADO – Abidjan.jpg'), r: [-1, 0, .07, .11], zoom: [1.06, 1.32], pan: [0, 0, 0, -3], pos: '50% 55%' },
-  { src: WM('Abidjan la nuit 4.jpg'), r: [.07, .11, .27, .30], zoom: [1.12, 1.45], pan: [2, 0, -4, -2], pos: '50% 50%' },
+  { src: GL + '2026/01/CITYRAY-Slider.jpg', r: [-1, 0, .07, .11], zoom: [1.02, 1.2], pan: [0, 0, -2, 0], pos: IS_MOBILE ? '73% 50%' : '50% 60%' },
+  { src: WM('Le Plateau depuis le Pont ADO – Abidjan.jpg'), r: [.07, .11, .27, .30], zoom: [1.06, 1.32], pan: [0, 0, 0, -3], pos: '50% 55%' },
   { src: WM('Boulevard Jean-Baptiste Mockey – Gonzagueville Abidjan 1.jpg'), r: [.27, .30, .43, .46], zoom: [1.02, 1.7], pan: [0, 0, 0, 2], pos: '55% 50%', rush: true },
   { src: GL + '2026/01/new-coolray-slider-scaled.webp', r: [.43, .46, .565, .585], zoom: [1.18, 1.04], pan: [-3, 0, 2, 0], pos: '60% 50%' },
   { src: WM('Abidjan la nuit 6.jpg'), r: [.565, .585, .64, .66], zoom: [1.1, 1.28], pan: [0, 0, -3, 0], pos: '50% 50%' },
@@ -31,7 +31,7 @@ const LOOP = WM('Le Plateau depuis le Pont ADO – Abidjan.jpg');
 
 const CREDITS = [
   ['Le Plateau depuis le Pont ADO', 'Edison McCullen', 'CC BY 4.0'],
-  ['Abidjan la nuit 4, 5, 6', 'Hermannkass', 'CC BY-SA 4.0'],
+  ['Abidjan la nuit 5, 6', 'Hermannkass', 'CC BY-SA 4.0'],
   ['Boulevard Jean-Baptiste Mockey', 'Edison McCullen', 'CC BY 4.0'],
   ['Abidjan depuis le Liva Novotel', 'Edison McCullen', 'CC BY 4.0'],
 ];
