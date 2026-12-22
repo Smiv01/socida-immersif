@@ -365,7 +365,7 @@ const veil = $('#veil'), cutEl = $('#cut'), spdEl = $('#spd'), chapN = $('#chapN
 const M = {};
 function measure() {
   const top = el => el.getBoundingClientRect().top + scrollY - bounce.x;
-  M.vh = innerHeight;
+  M.vh = innerHeight || 1;
   M.storyLen = storyEl.offsetHeight - innerHeight;
   M.showTop = top(showEl);
   M.showEnd = M.showTop + showEl.offsetHeight;
@@ -495,7 +495,8 @@ const mCta = $('#mCta');
 const showLayer = () => showBg[W3.front];
 
 function frame(now) {
-  const dt = Math.min((now - lastT) / 1000, .05) || .016; lastT = now;
+  const dt = Math.max(.001, Math.min((now - lastT) / 1000, .05) || .016); lastT = now;
+  if (M.vh !== innerHeight && innerHeight) measure();
   time += dt;
   S.y = scrollY;
   const k = REDUCED ? 1 : 1 - Math.exp(-dt * 6);
@@ -546,7 +547,8 @@ function frame(now) {
   // vitesse affichée : vitesse de défilement convertie
   const v = Math.abs(y - lastY) / dt; lastY = y;
   const target = y < M.showTop ? clamp(v / M.vh * 95, 0, 260) : clamp(v / M.vh * 40, 0, 120);
-  speed += (target - speed) * (1 - Math.exp(-dt * 4));
+  if (!Number.isFinite(speed)) speed = 0;
+  if (Number.isFinite(target)) speed += (target - speed) * (1 - Math.exp(-dt * 4));
   if (frameN % 3 === 0) spdEl.textContent = String(Math.round(speed)).padStart(3, '0');
   audio.speed(speed);
 
