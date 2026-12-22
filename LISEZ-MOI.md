@@ -33,7 +33,7 @@ Après chaque modification, régénérez `index.html` avec : `node build.mjs`
 - Dans `src/template.html`, retirer la ligne `noindex` pour apparaître sur Google.
 
 ## Photos de fond
-Les photos d’Abidjan sont chargées depuis Wikimedia Commons. Pour ne plus dépendre de ce serveur, il faudra les copier dans le dossier du site avant une vraie mise en service.
+Les 5 photos d'Abidjan sont dans le dossier `photos/` (à garder à côté de `index.html`). Wikimedia Commons ne sert plus que de secours. Auteurs : Edison McCullen (CC BY 4.0) pour le Plateau, le boulevard Mockey et la vue du Liva Novotel ; Hermannkass (CC BY-SA 4.0) pour Abidjan la nuit 5 et 6. Leurs noms doivent rester affichés en bas du site.
 
 ## À faire confirmer par SOCIDA
 - Forland : la marque et son logo figurent sur la page Atelier de socida-ci.com, mais les modèles vendus en Côte d'Ivoire n'y sont pas listés. Le T5 et le L7 affichés viennent du site officiel Forland Malaisie (photos avec volant à droite).
