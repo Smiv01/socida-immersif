@@ -22,11 +22,19 @@ Après chaque modification, régénérez `index.html` avec : `node build.mjs`
 - Les images sont chargées directement depuis ces sites et ne sont pas copiées dans le dossier. Si un site change une adresse, l'image correspondante disparaîtra.
 
 ## Catalogue, 360° et carte
-- Cartes « Véhicules légers » (34 modèles) et « Véhicules industriels » (10 modèles) : un clic ouvre le catalogue complet en photos, filtrable par marque.
-- Badge 360° : 9 modèles Suzuki se tournent au doigt ou à la souris. Ce sont les rendus 360° officiels de suzuki-ci.com. La vue 360° de la Swift montre la génération précédente (c'est indiqué sous la vue).
-- Section Agences : le bouton « Voir le siège sur la carte » affiche Google Maps sur le siège (Avenue Amadou Thiam, Zone 4).
+- 36 véhicules légers et 14 véhicules industriels, avec filtres par marque et par type. Chaque fiche mène à un devis prérempli.
+- Les caractéristiques affichées viennent de suzuki-ci.com et isuzu-cotedivoire.com. Les modèles sans chiffres publiés n'en affichent pas. Aucun prix n'est affiché.
+- Badge 360° : 9 modèles Suzuki, rendus officiels de suzuki-ci.com. La vue de la Swift montre la génération précédente.
+- Carte des 4 agences (3 à Abidjan, 1 à San-Pédro) : positions et services de la page Contacts de socida-ci.com, fond OpenStreetMap.
 
-## À savoir
-- Le catalogue contient 16 modèles réellement proposés par SOCIDA (Suzuki, Geely, Renault). Aucune fiche technique n'a été inventée : le bouton « Site officiel » mène à la fiche du constructeur.
+## À brancher avant une vraie mise en service (début de `src/ui.js`)
+- `WHATSAPP` : numéro officiel de SOCIDA. Tant qu'il est vide, le bouton WhatsApp est masqué.
+- `FORM_ENDPOINT` : adresse qui reçoit les demandes. Tant qu'elle est vide, le visiteur envoie lui-même un email déjà rédigé.
+- Dans `src/template.html`, retirer la ligne `noindex` pour apparaître sur Google.
+
+## À faire confirmer par SOCIDA
+- La marque HELI (chariots élévateurs) : citée par l'annuaire Go Africa, absente du site officiel.
+- Le taux du simulateur (9 %) est un exemple.
+- L'usage des photos et logos des marques.
+- Aucun témoignage client n'est affiché : il faut de vrais avis.
 - Toyota n'est pas une marque SOCIDA. Le Suzuki Across est conçu avec Toyota.
-- Le formulaire de rendez-vous n'envoie rien : il faut le brancher sur le système de SOCIDA.

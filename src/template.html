@@ -7,19 +7,30 @@
 <title>SOCIDA Côte d'Ivoire | Vente de voitures neuves à Abidjan</title>
 <meta name="description" content="SOCIDA, distributeur automobile en Côte d'Ivoire depuis 1974 : Renault, Suzuki, Isuzu, Geely, Renault Trucks, Chenglong, Isuzu Trucks. Showroom, atelier, pièces d'origine, location.">
 <meta name="theme-color" content="#030305">
+<link rel="canonical" href="https://smiv01.github.io/socida-immersif/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="SOCIDA Côte d'Ivoire | Vente de voitures neuves à Abidjan">
+<meta property="og:description" content="Suzuki, Geely, Renault, Isuzu et poids lourds. Catalogue, vues 360°, essai et devis. Concept immersif, prototype.">
+<meta property="og:url" content="https://smiv01.github.io/socida-immersif/">
+<meta property="og:image" content="https://geely.ci/wp-content/uploads/2026/01/CITYRAY-Slider.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E0202F'/%3E%3Ctext x='16' y='24' font-family='Times New Roman,serif' font-weight='700' font-size='23' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<noscript><style>#loader{display:none!important}body.locked{overflow:auto!important}[data-reveal] .rv,[data-reveal] .ln>span{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>/*@CSS*/</style>
 </head>
 <body class="locked">
+<a class="skip" href="#showroom" data-jump="showroom">Aller aux véhicules</a>
 
 <!-- ============ LOADER ============ -->
 <div id="loader">
   <div class="ld" id="ld">
     <div class="wm">SOCIDA</div>
     <div class="eyebrow">Vente de voitures · Côte d'Ivoire</div>
-    <p class="ld-age"><b data-age>52</b> ans que nous accompagnons vos achats de voitures</p>
+    <p class="ld-age"><b data-age>52</b> ans d'expérience au service de votre mobilité</p>
     <div class="ld-bar"><i id="ldBar"></i></div>
     <div class="ld-row">
       <button class="btn btn-red" id="enterBtn">Découvrir nos voitures <span class="arr">→</span></button>
@@ -42,10 +53,11 @@
 <header class="top">
   <a class="brand" data-jump="top" href="#top"><span class="wm">SOCIDA</span><span class="ci">Côte d'Ivoire</span></a>
   <nav class="nav" id="nav">
-    <a data-jump="showroom">Modèles</a>
-    <a data-jump="services">Services</a>
-    <a data-jump="agences">Agences</a>
-    <a class="btn btn-red btn-sm" data-jump="rdv">Rendez-vous atelier</a>
+    <a data-jump="showroom" href="#showroom">Modèles</a>
+    <a data-jump="services" href="#services">Services</a>
+    <a data-jump="financement" href="#financement">Financement</a>
+    <a data-jump="agences" href="#agences">Agences</a>
+    <a class="btn btn-red btn-sm" data-jump="rdv" href="#rdv">Rendez-vous</a>
   </nav>
   <button class="menu-btn icon-swap" id="menuBtn" aria-label="Ouvrir le menu">
     <svg class="ic ic-a" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
@@ -53,10 +65,11 @@
   </button>
 </header>
 <div class="m-menu" id="mMenu">
-  <a data-jump="showroom">Modèles</a>
-  <a data-jump="services">Services</a>
-  <a data-jump="agences">Agences</a>
-  <a class="btn btn-red" data-jump="rdv">Rendez-vous atelier</a>
+  <a data-jump="showroom" href="#showroom">Modèles</a>
+  <a data-jump="services" href="#services">Services</a>
+  <a data-jump="financement" href="#financement">Financement</a>
+    <a data-jump="agences" href="#agences">Agences</a>
+  <a class="btn btn-red" data-jump="rdv" href="#rdv">Rendez-vous</a>
 </div>
 
 <!-- ============ HUD ============ -->
@@ -71,7 +84,7 @@
   </div>
 </div>
 
-<div class="m-cta hide" id="mCta"><a class="btn btn-red" data-jump="rdv">Rendez-vous atelier</a><a class="btn btn-ghost" data-jump="showroom">Modèles</a></div>
+<div class="m-cta hide" id="mCta"><a class="btn btn-red" data-jump="rdv" href="#rdv">Rendez-vous</a><a class="btn btn-ghost" data-jump="showroom" href="#showroom">Modèles</a></div>
 
 <main id="page">
 
@@ -81,10 +94,10 @@
 
     <div class="beat hero" data-r="-1,0,.04,.08">
       <div class="eyebrow">SOCIDA · Vente de voitures neuves en Côte d'Ivoire</div>
-      <h1 class="display"><span class="ln"><span><b data-age>52</b> ans<em>.</em></span></span><span class="ln sm"><span>que nous accompagnons</span></span><span class="ln sm"><span>vos achats de voitures</span></span></h1>
+      <h1 class="display"><span class="ln"><span><b data-age>52</b> ans</span></span> <span class="ln sm"><span>d'expérience au service</span></span> <span class="ln sm"><span>de votre mobilité<em>.</em></span></span></h1>
       <div class="row"><button class="btn btn-red" data-jump="showroom">Voir nos voitures <span class="arr">→</span></button><button class="btn btn-ghost" data-jump="rdv">Nous contacter</button></div>
       <div class="hero-meta">
-        <p class="lead">Suzuki, Geely, Renault, Isuzu. Vente, location, atelier et pièces, depuis 1974.</p>
+        <p class="lead">Nous accompagnons vos achats de voitures depuis 1974 : Suzuki, Geely, Renault, Isuzu.</p>
         <div class="cue">Défilez<i></i></div>
         <span class="mono">5°19′N · 4°01′O</span>
       </div>
@@ -92,36 +105,45 @@
 
     <div class="beat left" data-r=".115,.15,.235,.265">
       <div class="eyebrow">01 · Le Plateau</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Depuis 1974<em>.</em></span></span><span class="ln"><span class="ghost">Une seule ville.</span></span></h2>
-      <p class="lead">Plus d'un demi-siècle à faire rouler Abidjan. Particuliers, entreprises, flottes : SOCIDA accompagne chaque kilomètre.</p>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln"><span>Depuis 1974,</span></span> <span class="ln"><span class="ghost">nous accompagnons</span></span> <span class="ln"><span class="ghost">vos déplacements<em>.</em></span></span></h2>
+      <p class="lead">Plus d'un demi-siècle à faire rouler la Côte d'Ivoire. Particuliers, entreprises, flottes : SOCIDA accompagne chaque kilomètre.</p>
     </div>
 
     <div class="beat left" data-r=".295,.33,.40,.43">
       <div class="eyebrow">02 · Le boulevard</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Sept marques<em>.</em></span></span><span class="ln"><span class="ghost">Une skyline.</span></span></h2>
-      <div class="chips">
-        <span class="chip"><b>VL</b>Renault</span><span class="chip">Suzuki</span><span class="chip">Isuzu</span><span class="chip">Geely</span>
-        <span class="chip"><b>VI</b>Renault Trucks</span><span class="chip">Chenglong</span><span class="chip">Isuzu Trucks</span>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln"><span>Sept marques,</span></span> <span class="ln"><span class="ghost">un seul distributeur<em>.</em></span></span></h2>
+      <div class="chips logos">
+        <div class="lg-grp"><h3>Véhicules légers</h3><div class="lg-row">
+          <button class="lg" data-cat="vl" data-brand="Renault" aria-label="Voir les véhicules Renault"><img src="https://www.socida-ci.com/storage/public/home_brands/9WeSgO4dIjDjHQN2alYcmE0whNlc2atUmtQdYx57.png" alt="Renault" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Suzuki" aria-label="Voir les véhicules Suzuki"><img src="https://www.socida-ci.com/storage/public/home_brands/tbhnWyVWt3gad2NAzD1PvpkzYldy7aRN268AGtei.png" alt="Suzuki" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Isuzu" aria-label="Voir les véhicules Isuzu"><img src="https://www.socida-ci.com/storage/public/home_brands/LGlF2YuIOXSzGuQJFCXe97nsGQPB8ODlaqPAteRE.png" alt="Isuzu" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Geely" aria-label="Voir les véhicules Geely"><img src="https://www.socida-ci.com/storage/public/home_brands/J4hVHKGUTmUfrad3scI0DfYLCXgYEVoS3YFypNFa.png" alt="Geely" referrerpolicy="no-referrer"></button>
+        </div></div>
+        <div class="lg-grp"><h3>Véhicules industriels</h3><div class="lg-row">
+          <button class="lg" data-cat="vi" data-brand="Renault Trucks" aria-label="Voir les véhicules Renault Trucks"><img src="https://www.socida-ci.com/storage/public/home_brands/oN7x3R6wger1XpyijCr2PONVmUxHfunReUEAcB90.png" alt="Renault Trucks" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vi" data-brand="Chenglong" aria-label="Voir les véhicules Chenglong"><img src="https://www.socida-ci.com/storage/public/home_brands/KJmixclQs7eQnHK7OAeEXu7J5KFpgaCNja76mwPB.png" alt="Chenglong" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vi" data-brand="Isuzu Trucks" aria-label="Voir les véhicules Isuzu Trucks"><img src="https://www.socida-ci.com/storage/public/home_brands/LGlF2YuIOXSzGuQJFCXe97nsGQPB8ODlaqPAteRE.png" alt="Isuzu Trucks" referrerpolicy="no-referrer"></button>
+        </div></div>
       </div>
     </div>
 
     <div class="beat left" data-r=".465,.495,.55,.575">
       <div class="eyebrow">03 · La route</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Votre place</span></span><span class="ln"><span>vous attend<em>.</em></span></span></h2>
+      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Votre place</span></span> <span class="ln"><span>vous attend<em>.</em></span></span></h2>
       <p class="lead">Essai, financement, reprise : un conseiller SOCIDA vous accompagne du premier contact à la remise des clés.</p>
       <div class="row">
-        <button class="btn btn-red" data-jump="rdv">Réserver un essai <span class="arr">→</span></button>
+        <button class="btn btn-red" data-form="Essai">Réserver un essai <span class="arr">→</span></button>
         <button class="btn btn-ghost" data-jump="showroom">Voir les modèles</button>
       </div>
     </div>
 
     <div class="beat br" data-r=".578,.598,.622,.638">
-      <h2 class="display sm"><span class="ln"><span>Rien entre vous</span></span><span class="ln"><span class="ghost">et la lagune<em>.</em></span></span></h2>
+      <h2 class="display sm"><span class="ln"><span>Rien entre vous</span></span> <span class="ln"><span class="ghost">et la lagune<em>.</em></span></span></h2>
     </div>
 
     <div class="beat tl" data-r=".655,.685,.765,.79">
       <div class="eyebrow">04 · Le showroom</div>
-      <h2 class="display sm" style="margin-top:18px"><span class="ln"><span>Zone 4<em>.</em></span></span><span class="ln"><span class="ghost">Marcory.</span></span></h2>
+      <h2 class="display sm" style="margin-top:18px"><span class="ln"><span>Zone 4<em>.</em></span></span> <span class="ln"><span class="ghost">Marcory.</span></span></h2>
     </div>
 
     <div class="beat center" data-r=".805,.93,1.0,1.08" data-typing>
@@ -143,14 +165,10 @@
     <dl class="specs" id="srSpecs"></dl>
     
     <div class="sr-ctas">
-      <button class="btn btn-red btn-state" id="tryBtn" data-state="idle">
-        <span class="st st-idle">Réserver un essai <span class="arr">→</span></span>
-        <span class="st st-load"><i class="spin"></i>Envoi…</span>
-        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Demande envoyée</span>
-      </button>
+      <button class="btn btn-red" id="tryBtn">Réserver un essai <span class="arr">→</span></button>
+      <button class="btn btn-ghost" id="quoteBtn">Demander un devis</button>
       <button class="btn btn-ghost btn-360" id="sr360" hidden><span class="d360">360°</span> Faire tourner</button>
-      <button class="btn btn-ghost" id="ficheBtn">Détails</button>
-      <a class="btn btn-ghost" id="srLink" target="_blank" rel="noopener" href="#">Site officiel ↗</a>
+      <button class="btn btn-ghost" id="ficheBtn">Découvrir</button>
     </div>
   </div>
   <div class="sr-nav">
@@ -167,7 +185,7 @@
   <div class="sec-head" data-reveal>
     <div>
       <div class="eyebrow rv">05 · Services</div>
-      <h2 class="display md"><span class="ln" style="--i:1"><span>Tout ce qui</span></span><span class="ln" style="--i:2"><span class="ghost">fait rouler<em>.</em></span></span></h2>
+      <h2 class="display md"><span class="ln" style="--i:1"><span>Tout ce qui</span></span> <span class="ln" style="--i:2"><span class="ghost">fait rouler<em>.</em></span></span></h2>
     </div>
     <p class="lead rv" style="--i:3">Du véhicule particulier au camion, de la pièce d'origine à la gestion de flotte : un seul interlocuteur pour toute votre mobilité.</p>
   </div>
@@ -177,10 +195,30 @@
 <!-- ============ CHIFFRES ============ -->
 <section class="sec" id="chiffres" data-chapter="Services" style="padding-top:40px">
   <div class="stats" data-reveal>
-    <div class="stat rv" style="--i:0"><div class="n" data-count="1974">0</div><p>Année de création.<br>Un acteur historique de l'automobile ivoirienne.</p></div>
-    <div class="stat rv" style="--i:1"><div class="n" data-count="52" data-agecount>0<sup>ans</sup></div><p>D'expertise au service des particuliers et des professionnels.</p></div>
-    <div class="stat rv" style="--i:2"><div class="n" data-count="7">0</div><p>Marques distribuées, des citadines aux poids lourds.</p></div>
-    <div class="stat rv" style="--i:3"><div class="n" data-count="4">0</div><p>Sites à Abidjan : showroom, ateliers et pièces.</p></div>
+    <div class="stat rv" style="--i:0"><div class="n" data-count="1974">1974</div><p>Année de création.<br>Un acteur historique de l'automobile ivoirienne.</p></div>
+    <div class="stat rv" style="--i:1"><div class="n" data-count="52" data-agecount>52<sup>ans</sup></div><p>D'expertise au service des particuliers et des professionnels.</p></div>
+    <div class="stat rv" style="--i:2"><div class="n" data-count="7">7</div><p>Marques distribuées, des citadines aux poids lourds.</p></div>
+    <div class="stat rv" style="--i:3"><div class="n" data-count="4">4</div><p>Sites : trois à Abidjan et un à San-Pédro.</p></div>
+  </div>
+</section>
+
+<!-- ============ FINANCEMENT ============ -->
+<section class="sec" id="financement" data-chapter="Financement">
+  <div class="fin" data-reveal>
+    <div>
+      <div class="eyebrow rv">06 · Financement</div>
+      <h2 class="display md" style="margin-top:22px"><span class="ln" style="--i:1"><span>Votre budget,</span></span> <span class="ln" style="--i:2"><span class="ghost">en clair<em>.</em></span></span></h2>
+      <p class="lead rv" style="--i:3;margin-top:26px">Entrez le montant figurant sur votre devis, votre apport et la durée. La mensualité se calcule tout de suite.</p>
+      <p class="fin-note rv" style="--i:4">Simulation indicative, sans valeur d'offre. Le taux est un exemple à remplacer par celui de votre banque. Hors assurance et frais de dossier.</p>
+    </div>
+    <form class="fin-box rv" style="--i:2" id="finForm">
+      <label><span>Montant du véhicule <output id="fPrixO"></output></span><input type="range" id="fPrix" min="5000000" max="100000000" step="500000" value="15000000"></label>
+      <label><span>Votre apport <output id="fAppO"></output></span><input type="range" id="fApp" min="0" max="80" step="5" value="20"></label>
+      <label><span>Durée <output id="fDurO"></output></span><input type="range" id="fDur" min="12" max="60" step="6" value="48"></label>
+      <label class="fin-rate"><span>Taux annuel (exemple)</span><span class="rate-in"><input type="number" id="fTaux" min="0" max="30" step="0.1" value="9" inputmode="decimal"> %</span></label>
+      <div class="fin-res" aria-live="polite"><small>Mensualité estimée</small><b id="fMens"></b><span id="fDet"></span></div>
+      <button type="button" class="btn btn-red" id="fBtn">Demander un devis <span class="arr">→</span></button>
+    </form>
   </div>
 </section>
 
@@ -188,8 +226,8 @@
 <section class="sec" id="agences" data-chapter="Agences">
   <div class="ag">
     <div data-reveal>
-      <div class="eyebrow rv">06 · Agences</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln" style="--i:1"><span>Partout</span></span><span class="ln" style="--i:2"><span class="ghost">à Abidjan<em>.</em></span></span></h2>
+      <div class="eyebrow rv">07 · Agences</div>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln" style="--i:1"><span>Abidjan</span></span> <span class="ln" style="--i:2"><span class="ghost">et San‑Pédro<em>.</em></span></span></h2>
       <div class="ag-list rv" style="--i:3;margin-top:44px" id="agList"></div>
       <div class="hours rv" style="--i:4"><b>Lun – Ven</b><span>07h45 – 17h15</span><b>Samedi</b><span>09h00 – 13h00</span></div>
       <div class="contact-row rv" style="--i:5">
@@ -223,8 +261,8 @@
       <span class="cap mono">Carte indicative</span>
       <div class="live-map" id="liveMap"></div>
       <div class="map-ctas">
-        <button class="btn btn-red" id="hqBtn" data-state="idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="lbl">Voir le siège sur la carte</span></button>
-        <a class="btn btn-ghost" id="hqRoute" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=SOCIDA%20Avenue%20Amadou%20Thiam%20Zone%204%20Abidjan">Itinéraire ↗</a>
+        <button class="btn btn-red" id="hqBtn" data-state="idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="lbl">Voir le siège</span></button>
+        <a class="btn btn-ghost" id="hqRoute" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=5.296509,-3.982620">Itinéraire ↗</a>
       </div>
     </div>
   </div>
@@ -234,8 +272,8 @@
 <section class="sec" id="rdv" data-chapter="Rendez-vous">
   <div class="sec-head" data-reveal style="justify-content:center;text-align:center">
     <div>
-      <div class="eyebrow rv" style="justify-content:center">07 · Atelier</div>
-      <h2 class="display md"><span class="ln" style="--i:1"><span>Prenez rendez-vous</span></span><span class="ln" style="--i:2"><span class="ghost">en 30 secondes<em>.</em></span></span></h2>
+      <div class="eyebrow rv" style="justify-content:center">08 · Rendez-vous</div>
+      <h2 class="display md"><span class="ln" style="--i:1"><span>Essai, devis, atelier</span></span> <span class="ln" style="--i:2"><span class="ghost">en quatre étapes<em>.</em></span></span></h2>
     </div>
   </div>
   <form class="rdv" id="rdvForm" novalidate data-reveal>
@@ -245,55 +283,62 @@
     </div>
     <div class="steps rv" style="--i:1">
       <div class="step on" data-step="0">
-        <h3>Vous êtes ?</h3>
-        <p class="lead">Une seule question à la fois. Promis, c'est rapide.</p>
+        <h3>Votre besoin ?</h3>
+        <p class="lead">Une seule question à la fois.</p>
         <div class="choices" style="--n:2">
-          <button type="button" class="choice" data-k="profil" data-v="Particulier"><b>Particulier</b><small>Mon véhicule personnel</small></button>
-          <button type="button" class="choice" data-k="profil" data-v="Entreprise"><b>Entreprise</b><small>Véhicule ou flotte pro</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Essai"><b>Essayer un véhicule</b><small>Au showroom</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Devis"><b>Recevoir un devis</b><small>Achat, financement</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Atelier"><b>Atelier</b><small>Entretien, diagnostic, réparation</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Location"><b>Location</b><small>Jumbo Car, System Lease</small></button>
         </div>
       </div>
       <div class="step" data-step="1">
-        <h3>Votre marque ?</h3>
-        <p class="lead">Nos ateliers sont agréés par les constructeurs.</p>
+        <h3>Quelle marque ?</h3>
+        <p class="lead" id="marqueLead">Celle qui vous intéresse, ou celle de votre véhicule.</p>
         <div class="choices" style="--n:4">
-          <button type="button" class="choice" data-k="marque" data-v="Renault"><b>Renault</b><small>VL</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Suzuki"><b>Suzuki</b><small>VL</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Isuzu"><b>Isuzu</b><small>VL · VI</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Geely"><b>Geely</b><small>VL · NEV</small></button>
+          <button type="button" class="choice" data-k="marque" data-v="Renault"><b>Renault</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Suzuki"><b>Suzuki</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Isuzu"><b>Isuzu</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Geely"><b>Geely</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Renault Trucks"><b>Renault Trucks</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Chenglong"><b>Chenglong</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Isuzu Trucks"><b>Isuzu Trucks</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="À conseiller"><b>Je ne sais pas</b></button>
         </div>
       </div>
       <div class="step" data-step="2">
-        <h3>Quel besoin ?</h3>
-        <p class="lead">Choisissez le plus proche, on affinera ensemble.</p>
-        <div class="choices" style="--n:3">
-          <button type="button" class="choice" data-k="besoin" data-v="Entretien"><b>Entretien</b><small>Révision, vidange</small></button>
-          <button type="button" class="choice" data-k="besoin" data-v="Diagnostic"><b>Diagnostic</b><small>Voyant, bruit</small></button>
-          <button type="button" class="choice" data-k="besoin" data-v="Réparation"><b>Réparation</b><small>Mécanique, carrosserie</small></button>
+        <h3>Vous êtes ?</h3>
+        <p class="lead" id="modeleLead">Pour vous orienter vers le bon service.</p>
+        <div class="choices" style="--n:2">
+          <button type="button" class="choice" data-k="profil" data-v="Particulier"><b>Particulier</b><small>Mon véhicule personnel</small></button>
+          <button type="button" class="choice" data-k="profil" data-v="Entreprise"><b>Entreprise</b><small>Véhicule ou flotte professionnelle</small></button>
         </div>
       </div>
       <div class="step" data-step="3">
         <h3>Vos coordonnées</h3>
         <div class="fields">
-          <label>Nom complet<input name="nom" autocomplete="name" placeholder="Aya Koné"></label>
-          <label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="07 00 00 00 00"></label>
-          <label class="full">Date souhaitée<input name="date" type="date"></label>
+          <label>Nom complet *<input name="nom" autocomplete="name" placeholder="Votre nom et prénom" required aria-describedby="eNom"><em class="err" id="eNom" role="alert"></em></label>
+          <label>Téléphone *<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 chiffres" required aria-describedby="eTel"><em class="err" id="eTel" role="alert"></em></label>
+          <label>Date souhaitée *<input name="date" type="date" required aria-describedby="eDate"><em class="err" id="eDate" role="alert"></em></label>
+          <label>Précision<input name="msg" maxlength="200" placeholder="Modèle, question (facultatif)"></label>
         </div>
       </div>
       <div class="step" data-step="4">
         <div class="success">
           <div class="tick"><svg class="check" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
-          <h3>Demande reçue.</h3>
+          <h3 id="okTitle" tabindex="-1">Votre demande est prête.</h3>
           <p class="lead" id="okMsg">Un conseiller SOCIDA vous rappelle pour confirmer le créneau.</p>
           <div class="recap" id="recap"></div>
+          <div class="row" id="okRow"><a class="btn btn-red" id="okMail" href="#">Envoyer par email <span class="arr">→</span></a><a class="btn btn-ghost" id="okTel" href="tel:+2252721214000">Appeler SOCIDA</a><button type="button" class="btn btn-ghost" id="okNew">Nouvelle demande</button></div>
         </div>
       </div>
     </div>
     <div class="rdv-foot rv" style="--i:2">
       <button type="button" class="back" id="backBtn" hidden>← Retour</button>
       <button type="submit" class="btn btn-red btn-state" id="sendBtn" data-state="idle" hidden>
-        <span class="st st-idle">Confirmer le rendez-vous <span class="arr">→</span></span>
-        <span class="st st-load"><i class="spin"></i>Envoi…</span>
-        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Envoyé</span>
+        <span class="st st-idle">Valider ma demande <span class="arr">→</span></span>
+        <span class="st st-load"><i class="spin"></i>Vérification…</span>
+        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Validé</span>
       </button>
     </div>
   </form>
@@ -307,18 +352,28 @@
       <p class="lead" style="margin-top:16px;font-size:14px">Société Ivoirienne de Distribution Automobile. Acteur historique de l'automobile en Côte d'Ivoire depuis 1974.</p>
       <button class="btn btn-ghost" id="replay" style="margin-top:26px">↺ Revivre le trajet</button>
     </div>
-    <div class="rv" style="--i:1"><h5>Véhicules légers</h5><ul><li>Renault</li><li>Suzuki</li><li>Isuzu</li><li>Geely</li></ul></div>
-    <div class="rv" style="--i:2"><h5>Véhicules industriels</h5><ul><li>Renault Trucks</li><li>Chenglong</li><li>Isuzu Trucks</li></ul></div>
-    <div class="rv" style="--i:3"><h5>Services</h5><ul><li><a data-jump="rdv">Atelier &amp; SAV</a></li><li><a data-jump="services">Pièces de rechange</a></li><li><a data-jump="services">Jumbo Car</a></li><li><a data-jump="services">System Lease</a></li></ul></div>
+    <div class="rv" style="--i:1"><h5>Véhicules légers</h5><ul><li><button data-cat="vl" data-brand="Renault">Renault</button></li><li><button data-cat="vl" data-brand="Suzuki">Suzuki</button></li><li><button data-cat="vl" data-brand="Isuzu">Isuzu</button></li><li><button data-cat="vl" data-brand="Geely">Geely</button></li></ul></div>
+    <div class="rv" style="--i:2"><h5>Véhicules industriels</h5><ul><li><button data-cat="vi" data-brand="Renault Trucks">Renault Trucks</button></li><li><button data-cat="vi" data-brand="Chenglong">Chenglong</button></li><li><button data-cat="vi" data-brand="Isuzu Trucks">Isuzu Trucks</button></li><li>Chariots élévateurs HELI</li></ul></div>
+    <div class="rv" style="--i:3"><h5>Services</h5><ul><li><a data-jump="rdv" href="#rdv">Atelier &amp; SAV</a></li><li><a data-jump="services" href="#services">Pièces de rechange</a></li><li><a data-jump="services" href="#services">Jumbo Car</a></li><li><a data-jump="services" href="#services">System Lease</a></li></ul></div>
   </div>
   <div class="giant">SOCIDA</div>
-  <div class="foot-bottom"><span class="mono">Avenue Amadou Thiam · Zone 4 · Abidjan</span><span class="mono">Concept immersif · prototype</span></div>
+  <div class="foot-bottom"><span class="mono">Avenue Amadou Thiam · Zone 4 · Abidjan · 27 21 21 40 00</span><span class="mono">Concept immersif · prototype</span></div>
   <p class="credits" id="credits"></p>
 </footer>
 
 </main>
 
 <div class="backdrop" id="backdrop"></div>
+
+<!-- Contact flottant -->
+<div class="talk" id="talk">
+  <div class="talk-pop" id="talkPop" hidden>
+    <a id="talkWa" hidden target="_blank" rel="noopener" href="#"><b>WhatsApp</b><small>Écrire à un conseiller</small></a>
+    <a href="tel:+2252721214000"><b>Appeler</b><small>27 21 21 40 00</small></a>
+    <button data-form="Devis"><b>Demander un devis</b><small>Quatre questions</small></button>
+  </div>
+  <button class="talk-btn" id="talkBtn" aria-expanded="false" aria-controls="talkPop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Un conseiller</span></button>
+</div>
 
 <!-- Catalogue par catégorie -->
 <section class="catalog" id="catalog" role="dialog" aria-modal="true" aria-labelledby="catTitle">
@@ -330,15 +385,19 @@
     </div>
     <button class="round-x" id="catClose" aria-label="Fermer le catalogue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="brands cat-brands" id="catBrands"></div>
+  <div class="cat-bar">
+    <div class="brands" id="catKind" role="group" aria-label="Catégorie"></div>
+    <div class="brands" id="catBrands" role="group" aria-label="Marque"></div>
+    <div class="brands" id="catTypes" role="group" aria-label="Type de véhicule"></div>
+  </div>
   <div class="cat-grid" id="catGrid"></div>
-  <p class="cat-note mono">Photos officielles des constructeurs. Badge 360° : vue à faire tourner.</p>
+  <p class="cat-note">Photos officielles des constructeurs. Caractéristiques publiées par Suzuki et Isuzu Côte d'Ivoire. Prix et disponibilité : sur devis auprès de SOCIDA.</p>
 </section>
 
 <!-- Visionneuse 360° / photo -->
 <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwName">
   <div class="vw-top">
-    <div class="vw-id"><span class="vw-brand" id="vwBrand"></span><h2 class="vw-name" id="vwName"></h2><span class="vw-cat" id="vwCat"></span><span class="vw-note mono" id="vwNote"></span></div>
+    <div class="vw-id"><span class="vw-brand" id="vwBrand"></span><h2 class="vw-name" id="vwName"></h2><span class="vw-cat" id="vwCat"></span><span class="vw-spec" id="vwSpec"></span><span class="vw-note mono" id="vwNote"></span></div>
     <div class="vw-tr"><span class="mono" id="vwPos"></span><button class="round-x" id="vwClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   </div>
   <div class="vw-stage" id="vwStage">
@@ -354,6 +413,7 @@
       <span class="vw-dial"><i id="vwDial"></i><b id="vwDeg">0°</b></span>
       <button class="arrow" id="vwRotR" aria-label="Tourner à droite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     </div>
+    <button class="arrow" id="vwZoom" aria-label="Zoomer"><b>×1</b></button>
     <div class="vw-ctas">
       <button class="btn btn-red" id="vwQuote">Demander un devis <span class="arr">→</span></button>
       <a class="btn btn-ghost" id="vwLink" target="_blank" rel="noopener" href="#">Site officiel ↗</a>

@@ -19,7 +19,18 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Âge de SOCIDA, recalculé chaque année à partir de sa création */
 const AGE = new Date().getFullYear() - 1974;
 $$('[data-age]').forEach(e => { e.textContent = AGE; });
-$$('[data-agecount]').forEach(e => { e.dataset.count = AGE; });
+$$('[data-agecount]').forEach(e => { e.dataset.count = AGE; e.firstChild.nodeValue = AGE; });
+
+/* ---------- À brancher par SOCIDA ----------
+   WHATSAPP : numéro international sans + ni espaces (ex. 225XXXXXXXXXX). Vide = bouton masqué.
+   FORM_ENDPOINT : adresse qui reçoit les demandes (POST JSON). Vide = le visiteur envoie lui-même par email. */
+const WHATSAPP = '';
+const FORM_ENDPOINT = '';
+const MAILS = { Atelier: 'sav.socida@gbh.fr', default: 'service.commercial@gbh.fr' };
+
+// Image indisponible : on masque l'icône cassée, le fond et le texte restent
+addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ko'); }, true);
+addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('ko'); }, true);
 const SP = "https://www.socida-ci.com/storage/public/";
 const SERVICES = [
   { k: 'vl', wide: true, t: 'Véhicules légers', p: 'Berlines, SUV et pick-ups Renault, Suzuki, Isuzu et Geely, neufs, avec garantie constructeur.',
@@ -27,11 +38,11 @@ const SERVICES = [
     more: [['Renault', 'Citadines, SUV, utilitaires'], ['Suzuki', 'Jimny, Swift, SUV'], ['Isuzu', 'Pick-up D-Max'], ['Geely', 'SUV thermiques et NEV']] },
   { k: 'vi', wide: true, t: 'Véhicules industriels', p: 'Utilitaires, camions, bus et chariots élévateurs pour faire tourner votre activité.',
     ico: '<path d="M2 16V6h11v10M13 9h4l4 4v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Manutention', 'Chariots élévateurs']] },
-  { k: 'jc', img: SP + 'header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', gal: ['header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', 'location_gammes/W3mK6s5jx4VsdZVLot5XJEF5MpH59KNfvOwed11M.jpg', 'location_gammes/g4vw0SkVPCFawg4WXTKoWr89jRLcXob2db7sdMqj.jpg', 'location_gammes/IFy4lOF9QdqGprGoceI9rl0s2XYcK2BhGbP4sNtI.jpg'], t: 'Jumbo Car', p: 'Location courte durée, pour un séjour, un événement ou un besoin ponctuel.',
+    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Manutention', 'Chariots élévateurs HELI']] },
+  { k: 'jc', site: 'https://www.jumbocar-ci.com/', logo: 'home_brands/huPBoHXcpnm2wEMLI1hFkQtsXDliJ65D4xzDdEbA.png', img: SP + 'header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', gal: ['header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', 'location_gammes/W3mK6s5jx4VsdZVLot5XJEF5MpH59KNfvOwed11M.jpg', 'location_gammes/g4vw0SkVPCFawg4WXTKoWr89jRLcXob2db7sdMqj.jpg', 'location_gammes/IFy4lOF9QdqGprGoceI9rl0s2XYcK2BhGbP4sNtI.jpg'], t: 'Jumbo Car', p: 'Location courte durée, pour un séjour, un événement ou un besoin ponctuel.',
     ico: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
     more: [['Durée', 'Jour, semaine, mois'], ['Pour qui', 'Particuliers et entreprises'], ['Usage', 'Tourisme, mission, événement']] },
-  { k: 'sl', img: SP + 'header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', gal: ['header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', 'location_gammes/miwOcKgTy289Gajk7fbY3RG7pC5QZzx4OFtsVRYG.jpg', 'location_gammes/m9Zlg6jbFXOBQnsqUGTLOvqFcX5iHgSO8LaAM2jD.jpg', 'location_gammes/oYueSQz5OM0npGUdMWt0nbcutFoJJh4uYFR1ebZ4.jpg'], t: 'System Lease', p: 'Location longue durée et gestion optimale des flottes d’entreprise.',
+  { k: 'sl', site: 'https://www.systemlease.fr/cote-divoire/', logo: 'home_brands/Su8X6DmhhxnTU66fcltO1NiH0LX45SJIYtGVVqJq.png', img: SP + 'header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', gal: ['header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', 'location_gammes/miwOcKgTy289Gajk7fbY3RG7pC5QZzx4OFtsVRYG.jpg', 'location_gammes/m9Zlg6jbFXOBQnsqUGTLOvqFcX5iHgSO8LaAM2jD.jpg', 'location_gammes/oYueSQz5OM0npGUdMWt0nbcutFoJJh4uYFR1ebZ4.jpg'], t: 'System Lease', p: 'Location longue durée et gestion optimale des flottes d’entreprise.',
     ico: '<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
     more: [['Offre', 'Location longue durée'], ['Inclus', 'Gestion de flotte'], ['Pour qui', 'Entreprises et institutions']] },
   { k: 'at', img: SP + 'service_images/4NHtds2ldWFsyepprJXh2VmVXqYpvBGKjh8f4Fa6.jpg', gal: ['service_images/4NHtds2ldWFsyepprJXh2VmVXqYpvBGKjh8f4Fa6.jpg', 'service_images/k6aZ1dsDYcflI5k4uDaKGXFeEqwx0GoxMGihNZob.jpg', 'header_images/3kNtVFHUYlAYGn2kDFegUdbpyYP1ZsfdaDw23i81.jpg', 'service_images/RmnzhSGwhL3h7RvPn5pLErrBqlALH6GmbvFljIF9.jpg'], t: 'Atelier & SAV', p: 'Entretien, diagnostic et réparation par des techniciens formés aux marques.',
@@ -43,12 +54,15 @@ const PIECES = { k: 'pr', img: SP + 'service_images/cNrVLFMKr3tmGJnGiK84MAjK1vxA
   more: [['Origine', 'Pièces constructeur'], ['Disponibilité', 'Magasin dédié'], ['Pour', 'VL et VI']] };
 SERVICES.push(PIECES);
 
+// Source : page Contacts de socida-ci.com (adresses, services et coordonnées GPS)
 const AGENCES = [
-  ['Siège · Showroom', 'Avenue Amadou Thiam, Zone 4'],
-  ['Agence', 'Boulevard Félix Houphouët-Boigny'],
-  ['Agence', 'Bd Philippe Grégoire Yacé, Zone 3'],
-  ['Site industriel', 'Route principale, zone industrielle'],
+  { t: 'Siège', v: 'Abidjan', a: 'Avenue Amadou Thiam, Zone 4', d: 'Showrooms Renault et Suzuki, pièces, atelier, carrosserie', tel: '27 21 21 40 00', p: [5.296509, -3.982620] },
+  { t: 'VGE', v: 'Abidjan', a: 'Bd Félix Houphouët-Boigny', d: 'Showroom Geely, location, atelier', tel: '27 21 21 40 00', p: [5.302305, -3.992603] },
+  { t: 'Bd de Marseille', v: 'Abidjan', a: 'Bd Philippe Grégoire Yacé, Zone 3', d: 'Showroom Isuzu, Socida Parts Solutions', tel: '27 21 21 40 00', p: [5.288624, -3.976702] },
+  { t: 'San-Pédro', v: 'San-Pédro', a: 'Route principale, zone industrielle', d: 'Showroom, pièces, atelier, location', tel: '27 34 70 12 01', p: [4.754766, -6.642480] },
 ];
+const routeUrl = p => 'https://www.google.com/maps/dir/?api=1&destination=' + p.join(',');
+const telUrl = t => 'tel:+225' + t.replace(/\D/g, '');
 
 /* ---------- Construction du DOM dynamique ---------- */
 const bento = $('#bento');
@@ -70,20 +84,21 @@ SERVICES.forEach((s, i) => {
     b.addEventListener('click', () => openCatalog(s.k, b));
   } else b.addEventListener('click', () => grow(b, `
     <div class="eyebrow">Services SOCIDA</div><h3>${s.t}</h3><p class="lead">${s.p}</p>
-    ${s.gal ? '<div class="svc-gal">' + s.gal.map((g, j) => '<img src="' + SP + g + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="--j:' + j + '">').join('') + '</div>' : ''}
+    ${s.logo ? '<img class="svc-logo" src="' + SP + s.logo + '" alt="' + s.t + '" referrerpolicy="no-referrer">' : ''}${s.gal ? '<div class="svc-gal">' + s.gal.map((g, j) => '<img src="' + SP + g + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="--j:' + j + '">').join('') + '</div>' : ''}
     <ul>${s.more.map(([a, c]) => `<li><span>${a}</span><b>${c}</b></li>`).join('')}</ul>
-    <div class="row"><button class="btn btn-red" data-jump="rdv" data-close>Être rappelé <span class="arr">→</span></button><button class="btn btn-ghost" data-close>Fermer</button></div>`));
+    <div class="row"><button class="btn btn-red" data-form="${s.k === 'at' ? 'Atelier' : s.k === 'pr' ? 'Devis' : 'Location'}" data-msg="${s.t}">Faire une demande <span class="arr">→</span></button>${s.site ? '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + s.site + '">Site ' + s.t + ' ↗</a>' : ''}</div>`));
   bento.appendChild(b);
 });
-$('#agList').innerHTML = AGENCES.map(([a, b], i) => `
-  <div class="ag-item"><span class="k">0${i + 1}</span><div><h4>${a}</h4><span>${b} · Abidjan</span></div>
-  <a class="go" target="_blank" rel="noopener" aria-label="Itinéraire" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('SOCIDA ' + b + ' Abidjan')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
+$('#agList').innerHTML = AGENCES.map((g, i) => `
+  <div class="ag-item" data-ag="${i}"><span class="k">0${i + 1}</span><button class="ag-main" aria-label="Voir ${g.t} sur la carte"><h3>${g.t}</h3><span>${g.a} · ${g.v}</span><span>${g.d}</span></button>
+  <a class="go" aria-label="Appeler ${g.t}, ${g.tel}" href="${telUrl(g.tel)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+  <a class="go" target="_blank" rel="noopener" aria-label="Itinéraire vers ${g.t}" href="${routeUrl(g.p)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
 
 /* ---------- Showroom (photos officielles) ---------- */
 const tabs = $('#srTabs'), brandsEl = $('#srBrands');
 let brandF = 'Toutes';
-const BRANDS = ['Toutes', 'Suzuki', 'Geely', 'Renault'];
-brandsEl.innerHTML = BRANDS.map(b => '<button class="chipbtn' + (b === brandF ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('');
+const BRANDS = ['Toutes', 'Suzuki', 'Geely', 'Renault', 'Isuzu'];
+brandsEl.innerHTML = BRANDS.map(b => '<button class="chipbtn' + (b === brandF ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('') + '<button class="chipbtn all" data-cat="vl">Voir les ' + CATALOG.vl.items.length + ' modèles</button><button class="chipbtn all" data-cat="vi">Véhicules industriels</button>';
 function renderTabs() {
   tabs.innerHTML = MODELS.map((m, i) => (brandF === 'Toutes' || m.brand === brandF) ? '<button class="tab' + (i === W3.sel ? ' on' : '') + '" role="tab" data-i="' + i + '"><small>' + m.brand + '</small>' + m.name + '</button>' : '').join('');
 }
@@ -98,18 +113,18 @@ function showModel(i) {
   $('#srName').textContent = m.name;
   $('#srSub').textContent = m.sub;
   $('#srTag').textContent = m.tag;
-  $('#srSpecs').innerHTML = [['Catégorie', m.cat], ['Marque', m.brand], ['Distributeur', 'SOCIDA']].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
-  $('#srLink').href = m.url;
+  const sp = specsOf(m).slice(0, 3);
+  $('#srSpecs').innerHTML = (sp.length ? sp : [['Catégorie', m.cat], ['Marque', m.brand], ['Distributeur', 'SOCIDA']]).map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
+  [i + 1, i - 1].forEach(j => preload(MODELS[(j + MODELS.length) % MODELS.length].img));
   W3.setModel(i);
   sync360();
   renderTabs();
   const on = tabs.querySelector('.on'); if (on) tabs.scrollLeft = on.offsetLeft - 18;
-  $('#tryBtn').dataset.state = 'idle';
 }
 function step(d) { const v = visibleIdx(); const k = v.indexOf(W3.sel); showModel(v[((k < 0 ? 0 : k + d) + v.length) % v.length]); }
 tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) showModel(+t.dataset.i); });
 brandsEl.addEventListener('click', e => {
-  const b = e.target.closest('.chipbtn'); if (!b) return;
+  const b = e.target.closest('.chipbtn'); if (!b || b.dataset.cat) return;
   brandF = b.dataset.b;
   $$('.chipbtn', brandsEl).forEach(x => x.classList.toggle('on', x === b));
   const v = visibleIdx(); showModel(v.includes(W3.sel) ? W3.sel : v[0]);
@@ -134,12 +149,14 @@ function runState(btn, ms = 750, hold = 2600) {
     res(true);
   }, ms));
 }
-$('#tryBtn').onclick = e => runState(e.currentTarget);
+const askModel = besoin => { const m = MODELS[W3.sel]; openForm({ besoin, marque: m.brand, modele: m.name }); };
+$('#tryBtn').onclick = () => askModel('Essai');
+$('#quoteBtn').onclick = () => askModel('Devis');
 $('#ficheBtn').onclick = e => {
   const m = MODELS[W3.sel];
   grow(e.currentTarget, '<div class="eyebrow">' + m.brand + ' · ' + m.sub + '</div><h3>' + m.name + '</h3><img class="grow-img" referrerpolicy="no-referrer" src="' + m.img + '" alt="' + m.brand + ' ' + m.name + '"><p class="lead">' + m.tag + '</p>' +
-    '<ul><li><span>Catégorie</span><b>' + m.cat + '</b></li><li><span>Garantie</span><b>Constructeur, via SOCIDA</b></li><li><span>Entretien</span><b>Ateliers SOCIDA agréés</b></li></ul>' +
-    '<div class="row"><button class="btn btn-red" data-jump="rdv" data-close>Demander un devis <span class="arr">→</span></button><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + m.url + '">Fiche officielle ↗</a></div>');
+    '<ul><li><span>Catégorie</span><b>' + m.cat + '</b></li>' + specsOf(m).map(([a, b]) => '<li><span>' + a + '</span><b>' + b + '</b></li>').join('') + '<li><span>Garantie</span><b>Constructeur, via SOCIDA</b></li><li><span>Entretien</span><b>Ateliers SOCIDA agréés</b></li></ul>' +
+    '<div class="row"><button class="btn btn-red" data-form="Devis" data-marque="' + m.brand + '" data-modele="' + m.name + '">Demander un devis <span class="arr">→</span></button><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + m.url + '">Fiche officielle ↗</a></div>');
 };
 
 /* ---------- Fais grandir l'élément + une chose à la fois ---------- */
@@ -150,6 +167,7 @@ function grow(from, html) {
   const r = from.getBoundingClientRect();
   const el = document.createElement('div');
   el.className = 'grow';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   el.innerHTML = `<button class="x" data-close aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="grow-in">${html}</div>`;
   const fw = Math.min(720, innerWidth - 24);
   el.style.cssText = `left:-9999px;top:0;width:${fw}px;visibility:hidden`;
@@ -202,7 +220,8 @@ $$('[data-reveal]').forEach(el => io.observe(el));
 function countUp(root) {
   $$('[data-count]', root).forEach(el => {
     const end = +el.dataset.count, sup = el.querySelector('sup')?.outerHTML || '';
-    const start = end > 1000 ? 1900 : 0, t0 = performance.now(), dur = 1400;
+    if (REDUCED) return;
+    const start = end > 1000 ? end - 60 : Math.ceil(end * .5), t0 = performance.now(), dur = 1400;
     const tick = now => {
       const k = clamp((now - t0) / dur), v = Math.round(lerp(start, end, easeOut(k)));
       el.innerHTML = v + sup;
@@ -212,44 +231,130 @@ function countUp(root) {
   });
 }
 
-/* ---------- RDV : une question à la fois ---------- */
-{
-  const form = $('#rdvForm'), steps = $$('.step', form), dots = $$('#dots i'), back = $('#backBtn'), send = $('#sendBtn');
-  const data = {}; let cur = 0;
-  const go = n => {
-    steps[cur].classList.remove('on'); steps[cur].classList.toggle('out', n > cur);
+/* ---------- Demande (essai, devis, atelier, location) : une question à la fois ---------- */
+const telCI = v => { // numéro ivoirien à 10 chiffres, ou numéro étranger précédé de +
+  let d = v.replace(/[^\d+]/g, '');
+  d = d.replace(/^(\+|00)225/, '');
+  if (/^(01|05|07|21|25|27)\d{8}$/.test(d)) return '+225 ' + d.replace(/(\d\d)(?=\d)/g, '$1 ');
+  if (/^(\+|00)(?!225)[1-9]\d{7,13}$/.test(d)) return d;
+  return '';
+};
+const openForm = (() => {
+  const form = $('#rdvForm'), box = $('.steps', form), steps = $$('.step', form), dots = $$('#dots i'), back = $('#backBtn'), send = $('#sendBtn');
+  let data = {}, cur = 0, busy = false;
+  const F = k => $('input[name="' + k + '"]', form);
+  const fit = () => { const s = steps[cur], l = s.lastElementChild; box.style.height = Math.max(290, l.offsetTop + l.offsetHeight + 6) + 'px'; };
+  const go = (n, focus = true) => {
     cur = n;
-    steps.forEach((s, i) => { if (i !== cur) s.classList.toggle('out', i < cur); });
-    steps[cur].classList.add('on'); steps[cur].classList.remove('out');
+    steps.forEach((s, i) => { s.classList.toggle('on', i === cur); s.classList.toggle('out', i < cur); s.inert = i !== cur; });
     dots.forEach((d, i) => d.classList.toggle('on', i <= Math.min(cur, 3)));
-    $('#stepLbl').textContent = cur < 4 ? `Étape ${cur + 1} / 4` : 'Confirmé';
+    $('#stepLbl').textContent = cur < 4 ? `Étape ${cur + 1} / 4` : 'Terminé';
     back.hidden = cur === 0 || cur === 4;
     send.hidden = cur !== 3;
-    if (cur === 3) setTimeout(() => $('input[name="nom"]', form).focus({ preventScroll: true }), 300);
+    fit();
+    if (focus) setTimeout(() => (cur === 3 ? F('nom') : cur === 4 ? $('#okTitle') : $('.choice', steps[cur])).focus({ preventScroll: true }), 320);
+  };
+  const paint = () => {
+    $$('.choice', form).forEach(x => { const on = data[x.dataset.k] === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    $('#modeleLead').textContent = data.modele ? 'Votre demande concerne : ' + data.marque + ' ' + data.modele + '.' : 'Pour vous orienter vers le bon service.';
   };
   form.addEventListener('click', e => {
     const c = e.target.closest('.choice'); if (!c) return;
-    $$('.choice', c.parentElement).forEach(x => x.classList.toggle('on', x === c));
-    data[c.dataset.k] = c.dataset.v;
-    setTimeout(() => go(cur + 1), 170);
+    const k = c.dataset.k;
+    if (k === 'marque' && data.marque !== c.dataset.v) delete data.modele;
+    data[k] = c.dataset.v; paint();
+    const next = cur + 1;
+    setTimeout(() => go(next), 170);
   });
   back.onclick = () => go(cur - 1);
-  const d = $('input[name="date"]', form), t = new Date(Date.now() + 864e5);
-  d.min = t.toISOString().slice(0, 10);
+
+  // contrôles des champs, avec un message clair sous chacun
+  const iso = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  F('date').min = iso(Date.now() + 864e5);
+  const CHECK = {
+    nom: () => F('nom').value.trim().length >= 3 ? '' : 'Indiquez votre nom complet.',
+    tel: () => !F('tel').value.trim() ? 'Indiquez votre numéro.' : telCI(F('tel').value) ? '' : 'Numéro invalide : 10 chiffres commençant par 01, 05, 07, 21, 25 ou 27.',
+    date: () => { const v = F('date').value; if (!v) return 'Choisissez une date.'; if (v < F('date').min) return 'Choisissez une date à partir de demain.'; return new Date(v + 'T12:00').getDay() === 0 ? 'Les agences sont fermées le dimanche.' : ''; },
+  };
+  const check = k => {
+    const f = F(k), m = CHECK[k]();
+    f.classList.toggle('bad', !!m); f.setAttribute('aria-invalid', !!m);
+    $('#e' + k[0].toUpperCase() + k.slice(1)).textContent = m; fit();
+    return !m;
+  };
+  Object.keys(CHECK).forEach(k => { F(k).addEventListener('blur', () => { if (F(k).value) check(k); }); F(k).addEventListener('input', () => { if (F(k).classList.contains('bad')) check(k); }); });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const nom = $('input[name="nom"]', form), tel = $('input[name="tel"]', form);
-    let ok = true;
-    for (const [f, cond] of [[nom, nom.value.trim().length > 1], [tel, tel.value.replace(/\D/g, '').length >= 8]]) { f.classList.toggle('bad', !cond); if (!cond) ok = false; }
-    if (!ok) return;
-    // Prototype : aucune donnée n'est envoyée. Brancher ici l'API ou le CRM de SOCIDA.
-    if (await runState(send, 900, 0)) {
-      $('#recap').innerHTML = [data.profil, data.marque, data.besoin, d.value && new Date(d.value).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })]
-        .filter(Boolean).map(x => `<span class="chip">${x}</span>`).join('');
-      $('#okMsg').textContent = `Merci ${nom.value.trim().split(' ')[0]}. Un conseiller SOCIDA vous rappelle au ${tel.value} pour confirmer le créneau.`;
-      setTimeout(() => go(4), 350);
+    if (busy || cur !== 3) return; // une seule demande à la fois
+    const bad = Object.keys(CHECK).filter(k => !check(k));
+    if (bad.length) { F(bad[0]).focus(); return; }
+    busy = true; send.disabled = true;
+    const nom = F('nom').value.trim(), tel = telCI(F('tel').value), msg = F('msg').value.trim();
+    const jour = new Date(F('date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const vehicule = [data.marque, data.modele].filter(Boolean).join(' ');
+    let sent = false;
+    if (FORM_ENDPOINT) {
+      send.dataset.state = 'load';
+      try { sent = (await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, nom, tel, date: F('date').value, message: msg }) })).ok; } catch (_) {}
     }
+    send.dataset.state = 'idle';
+    $('#recap').replaceChildren(...[data.besoin, vehicule, data.profil, jour, tel].filter(Boolean).map(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; return c; }));
+    $('#okTitle').textContent = sent ? 'Demande reçue.' : 'Votre demande est prête.';
+    $('#okMsg').textContent = sent ? `Merci ${nom}. Un conseiller SOCIDA vous rappelle au ${tel}.` : `Merci ${nom}. Rien n'est encore envoyé : choisissez l'email, déjà rédigé, ou appelez directement.`;
+    const body = ['Bonjour,', '', 'Demande : ' + data.besoin, 'Véhicule : ' + vehicule, 'Profil : ' + data.profil, 'Date souhaitée : ' + jour, msg && 'Précision : ' + msg, '', nom, tel].filter(x => x !== '' || true).filter(x => x !== undefined && x !== false).join('\r\n');
+    $('#okMail').href = 'mailto:' + (MAILS[data.besoin] || MAILS.default) + '?subject=' + encodeURIComponent(data.besoin + ' · ' + vehicule) + '&body=' + encodeURIComponent(body);
+    $('#okMail').hidden = sent;
+    go(4);
+    busy = false; send.disabled = false;
   });
+  $('#okNew').onclick = () => { data = {}; form.reset(); paint(); go(0); };
+  addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  go(0, false);
+  // Ouvre le formulaire prérempli, à la première question encore sans réponse
+  return ({ besoin, marque, modele, msg } = {}) => {
+    if (cur === 4) { data = {}; form.reset(); }
+    if (besoin) data.besoin = besoin;
+    if (marque) { data.marque = marque; data.modele = modele; }
+    if (msg) F('msg').value = msg;
+    paint();
+    go(!data.besoin ? 0 : !data.marque ? 1 : !data.profil ? 2 : 3, false);
+    closeTalk(); if (growEl) closeGrow(); closeViewer(); closeCatalog();
+    jump('rdvForm');
+  };
+})();
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-form]');
+  if (f) return openForm({ besoin: f.dataset.form, marque: f.dataset.marque, modele: f.dataset.modele, msg: f.dataset.msg });
+  const c = e.target.closest('button[data-cat]');
+  if (c && !c.closest('.catalog')) openCatalog(c.dataset.cat, c, c.dataset.brand);
+});
+
+/* ---------- Contact flottant ---------- */
+const talkBtn = $('#talkBtn'), talkPop = $('#talkPop');
+function closeTalk() { talkPop.hidden = true; talkBtn.setAttribute('aria-expanded', false); }
+talkBtn.onclick = () => { talkPop.hidden = !talkPop.hidden; talkBtn.setAttribute('aria-expanded', !talkPop.hidden); };
+document.addEventListener('click', e => { if (!e.target.closest('#talk')) closeTalk(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !talkPop.hidden) { closeTalk(); talkBtn.focus(); } });
+if (WHATSAPP) { $('#talkWa').hidden = false; $('#talkWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Bonjour, je souhaite parler à un conseiller SOCIDA.'); }
+
+/* ---------- Simulateur de financement (indicatif) ---------- */
+{
+  const fcfa = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+  const calc = () => {
+    const prix = +$('#fPrix').value, app = +$('#fApp').value / 100, n = +$('#fDur').value, r = clamp(+$('#fTaux').value || 0, 0, 30) / 1200;
+    const cap = prix * (1 - app), m = r ? cap * r / (1 - Math.pow(1 + r, -n)) : cap / n;
+    $('#fPrixO').textContent = fcfa(prix);
+    $('#fAppO').textContent = fcfa(prix * app) + ' (' + Math.round(app * 100) + ' %)';
+    $('#fDurO').textContent = n + ' mois';
+    $('#fMens').textContent = fcfa(m);
+    $('#fDet').textContent = 'Montant financé : ' + fcfa(cap) + ' · Coût du crédit : ' + fcfa(m * n - cap);
+  };
+  $('#finForm').addEventListener('input', calc);
+  $('#finForm').addEventListener('submit', e => e.preventDefault());
+  $('#fBtn').onclick = () => openForm({ besoin: 'Devis', msg: 'Financement : ' + $('#fPrixO').textContent + ', apport ' + $('#fApp').value + ' %, ' + $('#fDurO').textContent });
+  calc();
 }
 
 /* =========================================================
@@ -281,7 +386,7 @@ function jump(target) {
   cutEl.style.transition = 'opacity .18s'; cutEl.style.opacity = 1;
   setTimeout(() => {
     let y = 0;
-    if (target !== 'top') { const el = document.getElementById(target); y = el.getBoundingClientRect().top + scrollY - bounce.x; if (target === 'showroom') y += 0; }
+    if (target !== 'top') { const el = document.getElementById(target); y = el.getBoundingClientRect().top + scrollY - bounce.x; if (target === 'rdvForm') { y -= 100; el.classList.add('in'); } }
     scrollTo({ top: y, behavior: 'instant' });
     S.y = S.ys = y;
     setTimeout(() => { cutEl.style.opacity = ''; cutEl.style.transition = ''; jumping = false; }, 90);
@@ -455,13 +560,15 @@ function frame(now) {
   } else {
     let cur = M.secs[0];
     for (const s of M.secs) if (y + M.vh * .5 >= s.y) cur = s;
-    const order = ['Le showroom', 'Services', 'Agences', 'Rendez-vous', 'Abidjan, la nuit'];
+    const order = ['Le showroom', 'Services', 'Financement', 'Agences', 'Rendez-vous', 'Abidjan, la nuit'];
     name = cur.name; idx = 6 + Math.max(0, order.indexOf(cur.name)); prog = remap(y, cur.y - M.vh * .5, cur.y + cur.el.offsetHeight - M.vh * .5);
     if (cur.el === footEl) idx = 1;
   }
   if (chapT.textContent !== name) chapT.textContent = name;
   chapN.textContent = String(idx).padStart(2, '0');
   chapBar.style.transform = `scaleX(${prog.toFixed(3)})`;
+  document.body.classList.toggle('past', y > M.showEnd - M.vh * .5);
+  { const fr = $('#rdv').getBoundingClientRect(); document.body.classList.toggle('in-form', fr.top < innerHeight * .6 && fr.bottom > innerHeight * .4); }
   { const sr = showEl.getBoundingClientRect(); document.body.classList.toggle('in-show', sr.top < innerHeight * .5 && sr.bottom > innerHeight * .5); }
   mCta.classList.toggle('hide', tc < .1 || (y > M.footTop - M.vh));
   frameN++;
@@ -469,7 +576,7 @@ function frame(now) {
 }
 
 /* --- Crédits photo (licences libres) --- */
-$("#credits").innerHTML = "Photos d'Abidjan : Wikimedia Commons, " + CREDITS.map(c => c[0] + " © " + c[1] + " (" + c[2] + ")").join(" · ") + ". Photos des véhicules : sites officiels Suzuki, Geely et Renault Côte d'Ivoire (SOCIDA).";
+$("#credits").innerHTML = "Photos d'Abidjan : Wikimedia Commons, " + CREDITS.map(c => c[0] + " © " + c[1] + " (" + c[2] + ")").join(" · ") + ". Photos des véhicules : sites officiels Suzuki, Geely, Renault et Isuzu Côte d'Ivoire, Renault Trucks et SOCIDA. Fond de carte : OpenStreetMap.";
 
 /* --- Démarrage : précharge les vraies photos --- */
 const loopEl = document.createElement('div');
@@ -482,17 +589,17 @@ async function boot() {
   measure();
   showModel(0);
   updateBeats(0);
-  const list = [...SCENES.map(s => s.src), OUTRO, MODELS[0].img];
+  // on n'attend que la première photo et la suivante : les autres arrivent en arrière-plan
+  const list = SCENES.slice(0, 2).map(s => s.src);
   let done = 0;
   const step = () => { done++; bar.style.transform = `scaleX(${(done / list.length).toFixed(3)})`; };
   await Promise.race([
     Promise.all(list.map(src => preload(src).then(step))),
-    new Promise(r => setTimeout(r, 12000)),
+    new Promise(r => setTimeout(r, 6000)),
   ]);
   SCENES.forEach(s => { s.img.src = s.src; });
   outroEl.firstChild.src = OUTRO;
   loopEl.firstChild.src = LOOP;
-  MODELS.slice(1).forEach(m => preload(m.img));
   if (document.fonts) await document.fonts.ready;
   bar.style.transform = 'scaleX(1)';
   measure();

@@ -7,6 +7,16 @@
 <title>SOCIDA Côte d'Ivoire | Vente de voitures neuves à Abidjan</title>
 <meta name="description" content="SOCIDA, distributeur automobile en Côte d'Ivoire depuis 1974 : Renault, Suzuki, Isuzu, Geely, Renault Trucks, Chenglong, Isuzu Trucks. Showroom, atelier, pièces d'origine, location.">
 <meta name="theme-color" content="#030305">
+<link rel="canonical" href="https://smiv01.github.io/socida-immersif/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="SOCIDA Côte d'Ivoire | Vente de voitures neuves à Abidjan">
+<meta property="og:description" content="Suzuki, Geely, Renault, Isuzu et poids lourds. Catalogue, vues 360°, essai et devis. Concept immersif, prototype.">
+<meta property="og:url" content="https://smiv01.github.io/socida-immersif/">
+<meta property="og:image" content="https://geely.ci/wp-content/uploads/2026/01/CITYRAY-Slider.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E0202F'/%3E%3Ctext x='16' y='24' font-family='Times New Roman,serif' font-weight='700' font-size='23' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<noscript><style>#loader{display:none!important}body.locked{overflow:auto!important}[data-reveal] .rv,[data-reveal] .ln>span{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -564,16 +574,159 @@ body.modal-open{overflow:hidden}
   .hero-meta{bottom:170px}
   .hero .eyebrow,.ld .eyebrow{font-size:10px;letter-spacing:.1em}
 }
+
+/* =========================================================
+   Améliorations : logos, catalogue filtrable, financement, agences, contact
+   ========================================================= */
+.skip{position:fixed;left:12px;top:-80px;z-index:50;background:#fff;color:#000;padding:14px 18px;border-radius:4px;font:600 14px/1 Inter}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn-red:focus-visible,.choice:focus-visible{outline-color:#fff}
+#okTitle:focus{outline:none}
+img.ko{visibility:hidden}
+
+/* logos officiels */
+.logos{gap:18px 44px;max-width:none;margin-top:34px}
+.lg-grp h3{font:600 13px/1 Inter;color:rgba(244,242,238,.8);margin-bottom:12px}
+.lg-row{display:flex;gap:10px;flex-wrap:wrap}
+.lg{width:118px;height:62px;border-radius:6px;background:#fff;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s}
+.lg img{width:100%;height:100%;object-fit:cover;transform:scale(1.22)}
+.lg:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--red)}
+.svc-logo{display:block;width:150px;height:68px;object-fit:cover;border-radius:6px;background:#fff;margin-top:22px}
+
+/* showroom */
+.chipbtn.all{border-style:dashed;color:#fff;white-space:nowrap}
+.brands{scrollbar-width:none}.brands::-webkit-scrollbar{display:none}
+
+/* catalogue */
+.cat-bar{position:sticky;top:calc(-1 * clamp(24px,4vw,64px));z-index:3;margin-top:28px;padding:14px 0;display:grid;gap:8px;background:#07070a}
+.cat-bar .brands{flex-wrap:wrap}
+#catKind .chipbtn{letter-spacing:.02em;text-transform:none;font-size:14px;min-height:42px}
+#catTypes .chipbtn{letter-spacing:.02em;text-transform:none;font-size:13px;border-color:transparent;background:rgba(255,255,255,.06)}
+#catTypes .chipbtn.on{background:#fff;color:#000}
+.vc-img{padding:0;width:100%}
+.vc-img:focus-visible{outline-offset:-4px}
+.vc-txt{flex:1;padding-bottom:16px}
+.vc-txt h3{font-family:Archivo;font-weight:800;font-stretch:110%;font-size:26px;letter-spacing:-.03em;line-height:1}
+.vc-txt dl{display:grid;gap:6px;margin-top:10px}
+.vc-txt dl div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.vc-txt dt{color:var(--muted)}.vc-txt dd{font-weight:600;text-align:right}
+.vc-act{display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid var(--line)}
+.vc-act button{min-height:52px;font:600 13px/1.2 Inter;transition:background-color .12s}
+.vc-act button:hover{background:rgba(255,255,255,.08)}
+.vc-act .q{background:var(--red)}
+.vc-act .q:hover{background:#c51a28}
+.cat-note{font-size:13px;line-height:1.6;max-width:80ch;color:var(--muted)}
+
+/* visionneuse */
+.vw-stage{overflow:hidden}
+.vw-spin,.vw-photo{transform:scale(var(--z,1));transition:transform .35s var(--ease)}
+.vw-spec{display:block;margin-top:12px;font-size:14px;line-height:1.5}
+#vwZoom b{font:700 14px/1 Inter}
+
+/* financement */
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.fin-note{margin-top:22px;font-size:13px;line-height:1.6;color:var(--muted);max-width:52ch}
+.fin-box{border:1px solid var(--line);border-radius:8px;background:rgba(10,11,15,.86);padding:clamp(22px,3vw,40px);display:grid;gap:24px}
+.fin-box label{display:grid;gap:12px;font-size:14px;color:var(--muted)}
+.fin-box label>span:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fin-box output{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.fin-box input[type=range]{width:100%;height:28px;accent-color:var(--red);cursor:pointer}
+.fin-box .fin-rate{display:flex;justify-content:space-between;align-items:center}
+.rate-in input{width:84px;height:46px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.04);color:#fff;font:600 16px Inter;padding:0 10px;color-scheme:dark}
+.fin-res{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:8px}
+.fin-res small,.fin-res span{font-size:13px;color:var(--muted);line-height:1.5}
+.fin-res b{font-family:Archivo;font-weight:850;font-stretch:108%;font-size:clamp(30px,3.6vw,54px);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+
+/* agences */
+.ag-item{grid-template-columns:30px 1fr auto auto;gap:12px;padding:20px 0}
+.ag-main{text-align:left}
+.ag-main h3{font:600 18px/1.3 Inter}
+.ag-item.on{box-shadow:inset 3px 0 0 var(--red);padding-left:14px}
+.map{isolation:isolate}
+.live-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.5)}
+.leaflet-container{background:#0d0e13;font:13px/1.55 Inter}
+.pin i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 14px/1 Inter;border:2px solid #fff}
+.leaflet-popup-content a{color:#b3121f;font-weight:600}
+.map .map-ctas{z-index:500;bottom:30px}
+
+/* formulaire */
+.steps{transition:height .35s var(--ease)}
+.fields .err{font:500 12px/1.4 Inter;letter-spacing:0;text-transform:none;color:#ff8089;font-style:normal;min-height:17px}
+.fields label{color:var(--muted);letter-spacing:.02em;text-transform:none;font-size:13px}
+.fields input::placeholder{color:rgba(244,242,238,.45)}
+.choices{margin-top:22px}
+.success .row{display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.back[hidden]{display:block!important}
+
+/* pied de page */
+.foot-grid li button{color:inherit;line-height:inherit;padding:0}
+.foot-grid li button:hover{color:#fff}
+.foot-grid li a{cursor:pointer}
+
+/* contact flottant */
+.talk{position:fixed;right:var(--pad);bottom:84px;z-index:6;display:grid;justify-items:end;gap:10px}
+.talk-btn{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-radius:100px;background:#fff;color:#0a0a0a;font:600 14px/1 Inter;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .12s}
+.talk-btn:active{transform:scale(.96)}
+.talk-pop{width:260px;border:1px solid var(--line);border-radius:8px;background:#0d0e13;overflow:hidden;box-shadow:0 30px 70px -20px #000}
+.talk-pop>*{display:grid;gap:5px;width:100%;text-align:left;padding:16px 18px}
+.talk-pop>*+*{border-top:1px solid var(--line)}
+.talk-pop>*:hover{background:rgba(255,255,255,.07)}
+.talk-pop b{font:600 15px/1.2 Inter}.talk-pop small{font-size:13px;color:var(--muted)}
+body.locked .talk,body.focus .talk,body.modal-open .talk,body.in-form .talk{visibility:hidden}
+body.in-show .talk{top:92px;bottom:auto}
+body.in-show .talk-pop{order:2}
+
+@media (max-width:980px){.fin{grid-template-columns:1fr;gap:36px}}
+@media (max-width:820px){
+  .logos{gap:16px;margin-top:20px}
+  .lg-row{gap:8px}
+  .lg{width:78px;height:44px}
+  .lg-grp h3{margin-bottom:8px}
+  .cat-bar{top:-20px;margin-top:18px}
+  .cat-bar .brands{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px}
+  .cat-bar .chipbtn{flex:none}
+  .cat-grid{grid-template-columns:1fr}
+  .vc-txt h3{font-size:24px}
+  .vw-spec{font-size:12px}
+  .brands .chipbtn{flex:none}
+  .talk{right:14px;bottom:146px}
+  .talk-btn{width:52px;padding:0;justify-content:center}
+  .talk-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.in-show .talk{top:78px}
+  .sr-ctas .btn{flex:1 1 40%}
+  .choice{min-height:78px;padding:14px}
+  .choice b{font-size:16px}
+  .fields{gap:6px}
+  .map{aspect-ratio:1/1.2}
+}
+.stage .display.sm .ghost{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.6));-webkit-background-clip:text;background-clip:text}
+.beat.left .display.sm .ln>span{white-space:nowrap}
+@media (min-width:821px){.sr-panel{width:min(620px,50vw)}.sr-ctas{gap:10px;flex-wrap:nowrap}.sr-ctas .btn{padding:0 20px;white-space:nowrap}}
+@media (max-width:820px){.beat.left .display.sm{font-size:8.2vw}}
+.stage .beat.left .display.sm{line-height:1.04}
+.map svg{width:auto;height:auto}
+.map>svg{width:100%;height:100%}
+.map .map-ctas,.map:not(.live) .map-ctas{left:16px;right:auto;justify-content:flex-start}
+.step.on .success .check path{animation:draw .45s .25s var(--ease) forwards}
+@media (max-width:820px){.map .map-ctas,.map:not(.live) .map-ctas{left:12px;right:12px}}
+.display.sm{line-height:1.04}
+@media (max-width:820px){.beat.left .display.sm{font-size:6.5vw}body.past .hud{opacity:0;visibility:hidden}.talk{bottom:86px}body:not(.past) .talk{bottom:146px}}
+.speed{transition:opacity .3s}
+body.past .speed{opacity:0}
+@media (max-width:820px){.beat.left .display.sm{font-size:5.8vw}}
 </style>
 </head>
 <body class="locked">
+<a class="skip" href="#showroom" data-jump="showroom">Aller aux véhicules</a>
 
 <!-- ============ LOADER ============ -->
 <div id="loader">
   <div class="ld" id="ld">
     <div class="wm">SOCIDA</div>
     <div class="eyebrow">Vente de voitures · Côte d'Ivoire</div>
-    <p class="ld-age"><b data-age>52</b> ans que nous accompagnons vos achats de voitures</p>
+    <p class="ld-age"><b data-age>52</b> ans d'expérience au service de votre mobilité</p>
     <div class="ld-bar"><i id="ldBar"></i></div>
     <div class="ld-row">
       <button class="btn btn-red" id="enterBtn">Découvrir nos voitures <span class="arr">→</span></button>
@@ -596,10 +749,11 @@ body.modal-open{overflow:hidden}
 <header class="top">
   <a class="brand" data-jump="top" href="#top"><span class="wm">SOCIDA</span><span class="ci">Côte d'Ivoire</span></a>
   <nav class="nav" id="nav">
-    <a data-jump="showroom">Modèles</a>
-    <a data-jump="services">Services</a>
-    <a data-jump="agences">Agences</a>
-    <a class="btn btn-red btn-sm" data-jump="rdv">Rendez-vous atelier</a>
+    <a data-jump="showroom" href="#showroom">Modèles</a>
+    <a data-jump="services" href="#services">Services</a>
+    <a data-jump="financement" href="#financement">Financement</a>
+    <a data-jump="agences" href="#agences">Agences</a>
+    <a class="btn btn-red btn-sm" data-jump="rdv" href="#rdv">Rendez-vous</a>
   </nav>
   <button class="menu-btn icon-swap" id="menuBtn" aria-label="Ouvrir le menu">
     <svg class="ic ic-a" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
@@ -607,10 +761,11 @@ body.modal-open{overflow:hidden}
   </button>
 </header>
 <div class="m-menu" id="mMenu">
-  <a data-jump="showroom">Modèles</a>
-  <a data-jump="services">Services</a>
-  <a data-jump="agences">Agences</a>
-  <a class="btn btn-red" data-jump="rdv">Rendez-vous atelier</a>
+  <a data-jump="showroom" href="#showroom">Modèles</a>
+  <a data-jump="services" href="#services">Services</a>
+  <a data-jump="financement" href="#financement">Financement</a>
+    <a data-jump="agences" href="#agences">Agences</a>
+  <a class="btn btn-red" data-jump="rdv" href="#rdv">Rendez-vous</a>
 </div>
 
 <!-- ============ HUD ============ -->
@@ -625,7 +780,7 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
-<div class="m-cta hide" id="mCta"><a class="btn btn-red" data-jump="rdv">Rendez-vous atelier</a><a class="btn btn-ghost" data-jump="showroom">Modèles</a></div>
+<div class="m-cta hide" id="mCta"><a class="btn btn-red" data-jump="rdv" href="#rdv">Rendez-vous</a><a class="btn btn-ghost" data-jump="showroom" href="#showroom">Modèles</a></div>
 
 <main id="page">
 
@@ -635,10 +790,10 @@ body.modal-open{overflow:hidden}
 
     <div class="beat hero" data-r="-1,0,.04,.08">
       <div class="eyebrow">SOCIDA · Vente de voitures neuves en Côte d'Ivoire</div>
-      <h1 class="display"><span class="ln"><span><b data-age>52</b> ans<em>.</em></span></span><span class="ln sm"><span>que nous accompagnons</span></span><span class="ln sm"><span>vos achats de voitures</span></span></h1>
+      <h1 class="display"><span class="ln"><span><b data-age>52</b> ans</span></span> <span class="ln sm"><span>d'expérience au service</span></span> <span class="ln sm"><span>de votre mobilité<em>.</em></span></span></h1>
       <div class="row"><button class="btn btn-red" data-jump="showroom">Voir nos voitures <span class="arr">→</span></button><button class="btn btn-ghost" data-jump="rdv">Nous contacter</button></div>
       <div class="hero-meta">
-        <p class="lead">Suzuki, Geely, Renault, Isuzu. Vente, location, atelier et pièces, depuis 1974.</p>
+        <p class="lead">Nous accompagnons vos achats de voitures depuis 1974 : Suzuki, Geely, Renault, Isuzu.</p>
         <div class="cue">Défilez<i></i></div>
         <span class="mono">5°19′N · 4°01′O</span>
       </div>
@@ -646,36 +801,45 @@ body.modal-open{overflow:hidden}
 
     <div class="beat left" data-r=".115,.15,.235,.265">
       <div class="eyebrow">01 · Le Plateau</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Depuis 1974<em>.</em></span></span><span class="ln"><span class="ghost">Une seule ville.</span></span></h2>
-      <p class="lead">Plus d'un demi-siècle à faire rouler Abidjan. Particuliers, entreprises, flottes : SOCIDA accompagne chaque kilomètre.</p>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln"><span>Depuis 1974,</span></span> <span class="ln"><span class="ghost">nous accompagnons</span></span> <span class="ln"><span class="ghost">vos déplacements<em>.</em></span></span></h2>
+      <p class="lead">Plus d'un demi-siècle à faire rouler la Côte d'Ivoire. Particuliers, entreprises, flottes : SOCIDA accompagne chaque kilomètre.</p>
     </div>
 
     <div class="beat left" data-r=".295,.33,.40,.43">
       <div class="eyebrow">02 · Le boulevard</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Sept marques<em>.</em></span></span><span class="ln"><span class="ghost">Une skyline.</span></span></h2>
-      <div class="chips">
-        <span class="chip"><b>VL</b>Renault</span><span class="chip">Suzuki</span><span class="chip">Isuzu</span><span class="chip">Geely</span>
-        <span class="chip"><b>VI</b>Renault Trucks</span><span class="chip">Chenglong</span><span class="chip">Isuzu Trucks</span>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln"><span>Sept marques,</span></span> <span class="ln"><span class="ghost">un seul distributeur<em>.</em></span></span></h2>
+      <div class="chips logos">
+        <div class="lg-grp"><h3>Véhicules légers</h3><div class="lg-row">
+          <button class="lg" data-cat="vl" data-brand="Renault" aria-label="Voir les véhicules Renault"><img src="https://www.socida-ci.com/storage/public/home_brands/9WeSgO4dIjDjHQN2alYcmE0whNlc2atUmtQdYx57.png" alt="Renault" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Suzuki" aria-label="Voir les véhicules Suzuki"><img src="https://www.socida-ci.com/storage/public/home_brands/tbhnWyVWt3gad2NAzD1PvpkzYldy7aRN268AGtei.png" alt="Suzuki" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Isuzu" aria-label="Voir les véhicules Isuzu"><img src="https://www.socida-ci.com/storage/public/home_brands/LGlF2YuIOXSzGuQJFCXe97nsGQPB8ODlaqPAteRE.png" alt="Isuzu" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vl" data-brand="Geely" aria-label="Voir les véhicules Geely"><img src="https://www.socida-ci.com/storage/public/home_brands/J4hVHKGUTmUfrad3scI0DfYLCXgYEVoS3YFypNFa.png" alt="Geely" referrerpolicy="no-referrer"></button>
+        </div></div>
+        <div class="lg-grp"><h3>Véhicules industriels</h3><div class="lg-row">
+          <button class="lg" data-cat="vi" data-brand="Renault Trucks" aria-label="Voir les véhicules Renault Trucks"><img src="https://www.socida-ci.com/storage/public/home_brands/oN7x3R6wger1XpyijCr2PONVmUxHfunReUEAcB90.png" alt="Renault Trucks" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vi" data-brand="Chenglong" aria-label="Voir les véhicules Chenglong"><img src="https://www.socida-ci.com/storage/public/home_brands/KJmixclQs7eQnHK7OAeEXu7J5KFpgaCNja76mwPB.png" alt="Chenglong" referrerpolicy="no-referrer"></button>
+          <button class="lg" data-cat="vi" data-brand="Isuzu Trucks" aria-label="Voir les véhicules Isuzu Trucks"><img src="https://www.socida-ci.com/storage/public/home_brands/LGlF2YuIOXSzGuQJFCXe97nsGQPB8ODlaqPAteRE.png" alt="Isuzu Trucks" referrerpolicy="no-referrer"></button>
+        </div></div>
       </div>
     </div>
 
     <div class="beat left" data-r=".465,.495,.55,.575">
       <div class="eyebrow">03 · La route</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Votre place</span></span><span class="ln"><span>vous attend<em>.</em></span></span></h2>
+      <h2 class="display md" style="margin-top:22px"><span class="ln"><span>Votre place</span></span> <span class="ln"><span>vous attend<em>.</em></span></span></h2>
       <p class="lead">Essai, financement, reprise : un conseiller SOCIDA vous accompagne du premier contact à la remise des clés.</p>
       <div class="row">
-        <button class="btn btn-red" data-jump="rdv">Réserver un essai <span class="arr">→</span></button>
+        <button class="btn btn-red" data-form="Essai">Réserver un essai <span class="arr">→</span></button>
         <button class="btn btn-ghost" data-jump="showroom">Voir les modèles</button>
       </div>
     </div>
 
     <div class="beat br" data-r=".578,.598,.622,.638">
-      <h2 class="display sm"><span class="ln"><span>Rien entre vous</span></span><span class="ln"><span class="ghost">et la lagune<em>.</em></span></span></h2>
+      <h2 class="display sm"><span class="ln"><span>Rien entre vous</span></span> <span class="ln"><span class="ghost">et la lagune<em>.</em></span></span></h2>
     </div>
 
     <div class="beat tl" data-r=".655,.685,.765,.79">
       <div class="eyebrow">04 · Le showroom</div>
-      <h2 class="display sm" style="margin-top:18px"><span class="ln"><span>Zone 4<em>.</em></span></span><span class="ln"><span class="ghost">Marcory.</span></span></h2>
+      <h2 class="display sm" style="margin-top:18px"><span class="ln"><span>Zone 4<em>.</em></span></span> <span class="ln"><span class="ghost">Marcory.</span></span></h2>
     </div>
 
     <div class="beat center" data-r=".805,.93,1.0,1.08" data-typing>
@@ -697,14 +861,10 @@ body.modal-open{overflow:hidden}
     <dl class="specs" id="srSpecs"></dl>
     
     <div class="sr-ctas">
-      <button class="btn btn-red btn-state" id="tryBtn" data-state="idle">
-        <span class="st st-idle">Réserver un essai <span class="arr">→</span></span>
-        <span class="st st-load"><i class="spin"></i>Envoi…</span>
-        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Demande envoyée</span>
-      </button>
+      <button class="btn btn-red" id="tryBtn">Réserver un essai <span class="arr">→</span></button>
+      <button class="btn btn-ghost" id="quoteBtn">Demander un devis</button>
       <button class="btn btn-ghost btn-360" id="sr360" hidden><span class="d360">360°</span> Faire tourner</button>
-      <button class="btn btn-ghost" id="ficheBtn">Détails</button>
-      <a class="btn btn-ghost" id="srLink" target="_blank" rel="noopener" href="#">Site officiel ↗</a>
+      <button class="btn btn-ghost" id="ficheBtn">Découvrir</button>
     </div>
   </div>
   <div class="sr-nav">
@@ -721,7 +881,7 @@ body.modal-open{overflow:hidden}
   <div class="sec-head" data-reveal>
     <div>
       <div class="eyebrow rv">05 · Services</div>
-      <h2 class="display md"><span class="ln" style="--i:1"><span>Tout ce qui</span></span><span class="ln" style="--i:2"><span class="ghost">fait rouler<em>.</em></span></span></h2>
+      <h2 class="display md"><span class="ln" style="--i:1"><span>Tout ce qui</span></span> <span class="ln" style="--i:2"><span class="ghost">fait rouler<em>.</em></span></span></h2>
     </div>
     <p class="lead rv" style="--i:3">Du véhicule particulier au camion, de la pièce d'origine à la gestion de flotte : un seul interlocuteur pour toute votre mobilité.</p>
   </div>
@@ -731,10 +891,30 @@ body.modal-open{overflow:hidden}
 <!-- ============ CHIFFRES ============ -->
 <section class="sec" id="chiffres" data-chapter="Services" style="padding-top:40px">
   <div class="stats" data-reveal>
-    <div class="stat rv" style="--i:0"><div class="n" data-count="1974">0</div><p>Année de création.<br>Un acteur historique de l'automobile ivoirienne.</p></div>
-    <div class="stat rv" style="--i:1"><div class="n" data-count="52" data-agecount>0<sup>ans</sup></div><p>D'expertise au service des particuliers et des professionnels.</p></div>
-    <div class="stat rv" style="--i:2"><div class="n" data-count="7">0</div><p>Marques distribuées, des citadines aux poids lourds.</p></div>
-    <div class="stat rv" style="--i:3"><div class="n" data-count="4">0</div><p>Sites à Abidjan : showroom, ateliers et pièces.</p></div>
+    <div class="stat rv" style="--i:0"><div class="n" data-count="1974">1974</div><p>Année de création.<br>Un acteur historique de l'automobile ivoirienne.</p></div>
+    <div class="stat rv" style="--i:1"><div class="n" data-count="52" data-agecount>52<sup>ans</sup></div><p>D'expertise au service des particuliers et des professionnels.</p></div>
+    <div class="stat rv" style="--i:2"><div class="n" data-count="7">7</div><p>Marques distribuées, des citadines aux poids lourds.</p></div>
+    <div class="stat rv" style="--i:3"><div class="n" data-count="4">4</div><p>Sites : trois à Abidjan et un à San-Pédro.</p></div>
+  </div>
+</section>
+
+<!-- ============ FINANCEMENT ============ -->
+<section class="sec" id="financement" data-chapter="Financement">
+  <div class="fin" data-reveal>
+    <div>
+      <div class="eyebrow rv">06 · Financement</div>
+      <h2 class="display md" style="margin-top:22px"><span class="ln" style="--i:1"><span>Votre budget,</span></span> <span class="ln" style="--i:2"><span class="ghost">en clair<em>.</em></span></span></h2>
+      <p class="lead rv" style="--i:3;margin-top:26px">Entrez le montant figurant sur votre devis, votre apport et la durée. La mensualité se calcule tout de suite.</p>
+      <p class="fin-note rv" style="--i:4">Simulation indicative, sans valeur d'offre. Le taux est un exemple à remplacer par celui de votre banque. Hors assurance et frais de dossier.</p>
+    </div>
+    <form class="fin-box rv" style="--i:2" id="finForm">
+      <label><span>Montant du véhicule <output id="fPrixO"></output></span><input type="range" id="fPrix" min="5000000" max="100000000" step="500000" value="15000000"></label>
+      <label><span>Votre apport <output id="fAppO"></output></span><input type="range" id="fApp" min="0" max="80" step="5" value="20"></label>
+      <label><span>Durée <output id="fDurO"></output></span><input type="range" id="fDur" min="12" max="60" step="6" value="48"></label>
+      <label class="fin-rate"><span>Taux annuel (exemple)</span><span class="rate-in"><input type="number" id="fTaux" min="0" max="30" step="0.1" value="9" inputmode="decimal"> %</span></label>
+      <div class="fin-res" aria-live="polite"><small>Mensualité estimée</small><b id="fMens"></b><span id="fDet"></span></div>
+      <button type="button" class="btn btn-red" id="fBtn">Demander un devis <span class="arr">→</span></button>
+    </form>
   </div>
 </section>
 
@@ -742,8 +922,8 @@ body.modal-open{overflow:hidden}
 <section class="sec" id="agences" data-chapter="Agences">
   <div class="ag">
     <div data-reveal>
-      <div class="eyebrow rv">06 · Agences</div>
-      <h2 class="display md" style="margin-top:22px"><span class="ln" style="--i:1"><span>Partout</span></span><span class="ln" style="--i:2"><span class="ghost">à Abidjan<em>.</em></span></span></h2>
+      <div class="eyebrow rv">07 · Agences</div>
+      <h2 class="display sm" style="margin-top:22px"><span class="ln" style="--i:1"><span>Abidjan</span></span> <span class="ln" style="--i:2"><span class="ghost">et San‑Pédro<em>.</em></span></span></h2>
       <div class="ag-list rv" style="--i:3;margin-top:44px" id="agList"></div>
       <div class="hours rv" style="--i:4"><b>Lun – Ven</b><span>07h45 – 17h15</span><b>Samedi</b><span>09h00 – 13h00</span></div>
       <div class="contact-row rv" style="--i:5">
@@ -777,8 +957,8 @@ body.modal-open{overflow:hidden}
       <span class="cap mono">Carte indicative</span>
       <div class="live-map" id="liveMap"></div>
       <div class="map-ctas">
-        <button class="btn btn-red" id="hqBtn" data-state="idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="lbl">Voir le siège sur la carte</span></button>
-        <a class="btn btn-ghost" id="hqRoute" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=SOCIDA%20Avenue%20Amadou%20Thiam%20Zone%204%20Abidjan">Itinéraire ↗</a>
+        <button class="btn btn-red" id="hqBtn" data-state="idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="lbl">Voir le siège</span></button>
+        <a class="btn btn-ghost" id="hqRoute" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=5.296509,-3.982620">Itinéraire ↗</a>
       </div>
     </div>
   </div>
@@ -788,8 +968,8 @@ body.modal-open{overflow:hidden}
 <section class="sec" id="rdv" data-chapter="Rendez-vous">
   <div class="sec-head" data-reveal style="justify-content:center;text-align:center">
     <div>
-      <div class="eyebrow rv" style="justify-content:center">07 · Atelier</div>
-      <h2 class="display md"><span class="ln" style="--i:1"><span>Prenez rendez-vous</span></span><span class="ln" style="--i:2"><span class="ghost">en 30 secondes<em>.</em></span></span></h2>
+      <div class="eyebrow rv" style="justify-content:center">08 · Rendez-vous</div>
+      <h2 class="display md"><span class="ln" style="--i:1"><span>Essai, devis, atelier</span></span> <span class="ln" style="--i:2"><span class="ghost">en quatre étapes<em>.</em></span></span></h2>
     </div>
   </div>
   <form class="rdv" id="rdvForm" novalidate data-reveal>
@@ -799,55 +979,62 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="steps rv" style="--i:1">
       <div class="step on" data-step="0">
-        <h3>Vous êtes ?</h3>
-        <p class="lead">Une seule question à la fois. Promis, c'est rapide.</p>
+        <h3>Votre besoin ?</h3>
+        <p class="lead">Une seule question à la fois.</p>
         <div class="choices" style="--n:2">
-          <button type="button" class="choice" data-k="profil" data-v="Particulier"><b>Particulier</b><small>Mon véhicule personnel</small></button>
-          <button type="button" class="choice" data-k="profil" data-v="Entreprise"><b>Entreprise</b><small>Véhicule ou flotte pro</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Essai"><b>Essayer un véhicule</b><small>Au showroom</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Devis"><b>Recevoir un devis</b><small>Achat, financement</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Atelier"><b>Atelier</b><small>Entretien, diagnostic, réparation</small></button>
+          <button type="button" class="choice" data-k="besoin" data-v="Location"><b>Location</b><small>Jumbo Car, System Lease</small></button>
         </div>
       </div>
       <div class="step" data-step="1">
-        <h3>Votre marque ?</h3>
-        <p class="lead">Nos ateliers sont agréés par les constructeurs.</p>
+        <h3>Quelle marque ?</h3>
+        <p class="lead" id="marqueLead">Celle qui vous intéresse, ou celle de votre véhicule.</p>
         <div class="choices" style="--n:4">
-          <button type="button" class="choice" data-k="marque" data-v="Renault"><b>Renault</b><small>VL</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Suzuki"><b>Suzuki</b><small>VL</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Isuzu"><b>Isuzu</b><small>VL · VI</small></button>
-          <button type="button" class="choice" data-k="marque" data-v="Geely"><b>Geely</b><small>VL · NEV</small></button>
+          <button type="button" class="choice" data-k="marque" data-v="Renault"><b>Renault</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Suzuki"><b>Suzuki</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Isuzu"><b>Isuzu</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Geely"><b>Geely</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Renault Trucks"><b>Renault Trucks</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Chenglong"><b>Chenglong</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="Isuzu Trucks"><b>Isuzu Trucks</b></button>
+          <button type="button" class="choice" data-k="marque" data-v="À conseiller"><b>Je ne sais pas</b></button>
         </div>
       </div>
       <div class="step" data-step="2">
-        <h3>Quel besoin ?</h3>
-        <p class="lead">Choisissez le plus proche, on affinera ensemble.</p>
-        <div class="choices" style="--n:3">
-          <button type="button" class="choice" data-k="besoin" data-v="Entretien"><b>Entretien</b><small>Révision, vidange</small></button>
-          <button type="button" class="choice" data-k="besoin" data-v="Diagnostic"><b>Diagnostic</b><small>Voyant, bruit</small></button>
-          <button type="button" class="choice" data-k="besoin" data-v="Réparation"><b>Réparation</b><small>Mécanique, carrosserie</small></button>
+        <h3>Vous êtes ?</h3>
+        <p class="lead" id="modeleLead">Pour vous orienter vers le bon service.</p>
+        <div class="choices" style="--n:2">
+          <button type="button" class="choice" data-k="profil" data-v="Particulier"><b>Particulier</b><small>Mon véhicule personnel</small></button>
+          <button type="button" class="choice" data-k="profil" data-v="Entreprise"><b>Entreprise</b><small>Véhicule ou flotte professionnelle</small></button>
         </div>
       </div>
       <div class="step" data-step="3">
         <h3>Vos coordonnées</h3>
         <div class="fields">
-          <label>Nom complet<input name="nom" autocomplete="name" placeholder="Aya Koné"></label>
-          <label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="07 00 00 00 00"></label>
-          <label class="full">Date souhaitée<input name="date" type="date"></label>
+          <label>Nom complet *<input name="nom" autocomplete="name" placeholder="Votre nom et prénom" required aria-describedby="eNom"><em class="err" id="eNom" role="alert"></em></label>
+          <label>Téléphone *<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 chiffres" required aria-describedby="eTel"><em class="err" id="eTel" role="alert"></em></label>
+          <label>Date souhaitée *<input name="date" type="date" required aria-describedby="eDate"><em class="err" id="eDate" role="alert"></em></label>
+          <label>Précision<input name="msg" maxlength="200" placeholder="Modèle, question (facultatif)"></label>
         </div>
       </div>
       <div class="step" data-step="4">
         <div class="success">
           <div class="tick"><svg class="check" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
-          <h3>Demande reçue.</h3>
+          <h3 id="okTitle" tabindex="-1">Votre demande est prête.</h3>
           <p class="lead" id="okMsg">Un conseiller SOCIDA vous rappelle pour confirmer le créneau.</p>
           <div class="recap" id="recap"></div>
+          <div class="row" id="okRow"><a class="btn btn-red" id="okMail" href="#">Envoyer par email <span class="arr">→</span></a><a class="btn btn-ghost" id="okTel" href="tel:+2252721214000">Appeler SOCIDA</a><button type="button" class="btn btn-ghost" id="okNew">Nouvelle demande</button></div>
         </div>
       </div>
     </div>
     <div class="rdv-foot rv" style="--i:2">
       <button type="button" class="back" id="backBtn" hidden>← Retour</button>
       <button type="submit" class="btn btn-red btn-state" id="sendBtn" data-state="idle" hidden>
-        <span class="st st-idle">Confirmer le rendez-vous <span class="arr">→</span></span>
-        <span class="st st-load"><i class="spin"></i>Envoi…</span>
-        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Envoyé</span>
+        <span class="st st-idle">Valider ma demande <span class="arr">→</span></span>
+        <span class="st st-load"><i class="spin"></i>Vérification…</span>
+        <span class="st st-done"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Validé</span>
       </button>
     </div>
   </form>
@@ -861,18 +1048,28 @@ body.modal-open{overflow:hidden}
       <p class="lead" style="margin-top:16px;font-size:14px">Société Ivoirienne de Distribution Automobile. Acteur historique de l'automobile en Côte d'Ivoire depuis 1974.</p>
       <button class="btn btn-ghost" id="replay" style="margin-top:26px">↺ Revivre le trajet</button>
     </div>
-    <div class="rv" style="--i:1"><h5>Véhicules légers</h5><ul><li>Renault</li><li>Suzuki</li><li>Isuzu</li><li>Geely</li></ul></div>
-    <div class="rv" style="--i:2"><h5>Véhicules industriels</h5><ul><li>Renault Trucks</li><li>Chenglong</li><li>Isuzu Trucks</li></ul></div>
-    <div class="rv" style="--i:3"><h5>Services</h5><ul><li><a data-jump="rdv">Atelier &amp; SAV</a></li><li><a data-jump="services">Pièces de rechange</a></li><li><a data-jump="services">Jumbo Car</a></li><li><a data-jump="services">System Lease</a></li></ul></div>
+    <div class="rv" style="--i:1"><h5>Véhicules légers</h5><ul><li><button data-cat="vl" data-brand="Renault">Renault</button></li><li><button data-cat="vl" data-brand="Suzuki">Suzuki</button></li><li><button data-cat="vl" data-brand="Isuzu">Isuzu</button></li><li><button data-cat="vl" data-brand="Geely">Geely</button></li></ul></div>
+    <div class="rv" style="--i:2"><h5>Véhicules industriels</h5><ul><li><button data-cat="vi" data-brand="Renault Trucks">Renault Trucks</button></li><li><button data-cat="vi" data-brand="Chenglong">Chenglong</button></li><li><button data-cat="vi" data-brand="Isuzu Trucks">Isuzu Trucks</button></li><li>Chariots élévateurs HELI</li></ul></div>
+    <div class="rv" style="--i:3"><h5>Services</h5><ul><li><a data-jump="rdv" href="#rdv">Atelier &amp; SAV</a></li><li><a data-jump="services" href="#services">Pièces de rechange</a></li><li><a data-jump="services" href="#services">Jumbo Car</a></li><li><a data-jump="services" href="#services">System Lease</a></li></ul></div>
   </div>
   <div class="giant">SOCIDA</div>
-  <div class="foot-bottom"><span class="mono">Avenue Amadou Thiam · Zone 4 · Abidjan</span><span class="mono">Concept immersif · prototype</span></div>
+  <div class="foot-bottom"><span class="mono">Avenue Amadou Thiam · Zone 4 · Abidjan · 27 21 21 40 00</span><span class="mono">Concept immersif · prototype</span></div>
   <p class="credits" id="credits"></p>
 </footer>
 
 </main>
 
 <div class="backdrop" id="backdrop"></div>
+
+<!-- Contact flottant -->
+<div class="talk" id="talk">
+  <div class="talk-pop" id="talkPop" hidden>
+    <a id="talkWa" hidden target="_blank" rel="noopener" href="#"><b>WhatsApp</b><small>Écrire à un conseiller</small></a>
+    <a href="tel:+2252721214000"><b>Appeler</b><small>27 21 21 40 00</small></a>
+    <button data-form="Devis"><b>Demander un devis</b><small>Quatre questions</small></button>
+  </div>
+  <button class="talk-btn" id="talkBtn" aria-expanded="false" aria-controls="talkPop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Un conseiller</span></button>
+</div>
 
 <!-- Catalogue par catégorie -->
 <section class="catalog" id="catalog" role="dialog" aria-modal="true" aria-labelledby="catTitle">
@@ -884,15 +1081,19 @@ body.modal-open{overflow:hidden}
     </div>
     <button class="round-x" id="catClose" aria-label="Fermer le catalogue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="brands cat-brands" id="catBrands"></div>
+  <div class="cat-bar">
+    <div class="brands" id="catKind" role="group" aria-label="Catégorie"></div>
+    <div class="brands" id="catBrands" role="group" aria-label="Marque"></div>
+    <div class="brands" id="catTypes" role="group" aria-label="Type de véhicule"></div>
+  </div>
   <div class="cat-grid" id="catGrid"></div>
-  <p class="cat-note mono">Photos officielles des constructeurs. Badge 360° : vue à faire tourner.</p>
+  <p class="cat-note">Photos officielles des constructeurs. Caractéristiques publiées par Suzuki et Isuzu Côte d'Ivoire. Prix et disponibilité : sur devis auprès de SOCIDA.</p>
 </section>
 
 <!-- Visionneuse 360° / photo -->
 <section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwName">
   <div class="vw-top">
-    <div class="vw-id"><span class="vw-brand" id="vwBrand"></span><h2 class="vw-name" id="vwName"></h2><span class="vw-cat" id="vwCat"></span><span class="vw-note mono" id="vwNote"></span></div>
+    <div class="vw-id"><span class="vw-brand" id="vwBrand"></span><h2 class="vw-name" id="vwName"></h2><span class="vw-cat" id="vwCat"></span><span class="vw-spec" id="vwSpec"></span><span class="vw-note mono" id="vwNote"></span></div>
     <div class="vw-tr"><span class="mono" id="vwPos"></span><button class="round-x" id="vwClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   </div>
   <div class="vw-stage" id="vwStage">
@@ -908,6 +1109,7 @@ body.modal-open{overflow:hidden}
       <span class="vw-dial"><i id="vwDial"></i><b id="vwDeg">0°</b></span>
       <button class="arrow" id="vwRotR" aria-label="Tourner à droite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
     </div>
+    <button class="arrow" id="vwZoom" aria-label="Zoomer"><b>×1</b></button>
     <div class="vw-ctas">
       <button class="btn btn-red" id="vwQuote">Demander un devis <span class="arr">→</span></button>
       <a class="btn btn-ghost" id="vwLink" target="_blank" rel="noopener" href="#">Site officiel ↗</a>
@@ -929,7 +1131,7 @@ const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const IS_MOBILE = matchMedia('(max-width: 820px)').matches || matchMedia('(pointer: coarse)').matches;
 
-const WM = (file, w = IS_MOBILE ? 1280 : 2560) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + w;
+const WM = (file, w = IS_MOBILE ? 1280 : 1920) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + w;
 const SZ = 'https://www.suzuki-ci.com/uploads/modeles/';
 const GL = 'https://geely.ci/wp-content/uploads/';
 const RN = 'https://www.renault-ci.com/CountriesData/Cote_dIvoire/images/cars/HELIOS/';
@@ -982,6 +1184,10 @@ const MODELS = [
     img: GL + '2026/01/new-okavango-thumb.webp', pos: '55% 50%', url: 'https://geely.ci/vehicule/new-okavango/' },
   { brand: 'Geely', name: 'Riddara', sub: 'Pick-up', cat: 'Pick-up', tag: 'Le pick-up nouvelle génération de la galaxie Geely.',
     img: GL + '2026/02/rd6-slider-scaled.webp', pos: '55% 50%', url: 'https://geely.ci/vehicule/riddara/' },
+  { brand: 'Isuzu', name: 'D-Max', sub: 'Pick-up', cat: 'Pick-up', tag: 'Le pick-up de travail et de piste, taillé pour les routes d\'Afrique.',
+    img: 'https://i.imgur.com/ekSmYpR.jpg', pos: '55% 60%', url: 'https://isuzu-cotedivoire.com/isuzu-d-max/' },
+  { brand: 'Isuzu', name: 'mu-X', sub: '7 places', cat: 'SUV 7 places', tag: 'Un grand SUV sept places sur une base robuste.',
+    img: 'https://i.imgur.com/qPlK3nQ.jpg', pos: '55% 60%', url: 'https://isuzu-cotedivoire.com/isuzu-mu-x/' },
   { brand: 'Renault', name: 'Duster', sub: 'SUV', cat: 'SUV', tag: "Le SUV robuste qui ne craint ni les pistes de l'intérieur ni la ville.",
     img: RN + '2024/DusterP1311ph1/Beautyshots/renault-duster-p1311-ph1-beautyshot-desktop-001_ig_w1500_h903.jpg', pos: '55% 50%', url: 'https://www.renault-ci.com/cars/duster-p1311-ph1-en/overview.html' },
   { brand: 'Renault', name: 'Kardian', sub: 'SUV compact', cat: 'SUV compact', tag: 'Le nouveau SUV compact de Renault, moderne et bien équipé.',
@@ -1055,7 +1261,7 @@ const RT = 'https://www.renault-trucks.fr/sites/default/files/';
 const SZM = 'https://www.suzuki-ci.com/modeles/';
 const CATALOG = {
   vl: {
-    title: 'Véhicules légers', lead: 'Citadines, berlines, SUV, pick-ups et utilitaires légers des marques Suzuki, Geely et Renault, vendus et entretenus par SOCIDA.',
+    title: 'Véhicules légers', lead: 'Citadines, berlines, SUV, pick-ups et utilitaires légers des marques Suzuki, Geely, Renault et Isuzu, vendus et entretenus par SOCIDA.',
     cover: SZ + 'bandeau-jimny5-65e47e62297ba914407618.jpg',
     items: [
       { brand: 'Suzuki', name: 'Alto', cat: 'Citadine économique', img: SZ + 'cover-minuature-66297632654de550333334.jpg', spin: 'alto', url: SZM + 'suzuki-alto-cote-divoire-citadine-economique-socida/20' },
@@ -1083,6 +1289,8 @@ const CATALOG = {
       { brand: 'Geely', name: 'EX5', cat: 'SUV 100 % électrique', img: GL + '2026/02/geely-ex5-scaled.webp', url: 'https://geely.ci/vehicule/ex5/' },
       { brand: 'Geely', name: 'EX5 EM-i', cat: 'SUV hybride rechargeable', img: GL + '2026/02/ex5-em-i-slider-scaled.webp', url: 'https://geely.ci/vehicule/ex5-em-i/' },
       { brand: 'Geely', name: 'Riddara RD6', cat: 'Pick-up', img: GL + '2026/02/rd6-slider-scaled.webp', url: 'https://geely.ci/vehicule/riddara/' },
+      { brand: 'Isuzu', name: 'D-Max', cat: 'Pick-up', img: 'https://i.imgur.com/ekSmYpR.jpg', url: 'https://isuzu-cotedivoire.com/isuzu-d-max/' },
+      { brand: 'Isuzu', name: 'mu-X', cat: 'SUV 7 places', img: 'https://i.imgur.com/qPlK3nQ.jpg', url: 'https://isuzu-cotedivoire.com/isuzu-mu-x/' },
       { brand: 'Renault', name: 'Kardian', cat: 'SUV compact', img: RN + '2023/HJFph1/KardianSomaca/Beautyshots/renault-kardian-hjf-ph1-somaca-beautyshot-desktop-001_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/hjf-ph1-somaca/overview.html' },
       { brand: 'Renault', name: 'Duster', cat: 'SUV', img: RN + '2024/DusterP1311ph1/Beautyshots/renault-duster-p1311-ph1-beautyshot-desktop-001_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/duster-p1311-ph1-en/overview.html' },
       { brand: 'Renault', name: 'Duster Oroch', cat: 'Pick-up', img: RN + 'DusterOROCH/Beautyshots/renault-duster-oroch-beautyshot-desktop_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/DusterOROCH/Overview.html' },
@@ -1107,10 +1315,36 @@ const CATALOG = {
       { brand: 'Chenglong', name: 'Tracteur 6x4', cat: 'Tracteur routier', img: SC + 'VpY0wiZCuCAJwtZpNiVyUfdOasBr2chBYD1T747W.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
       { brand: 'Chenglong', name: 'Tracteur 4x2', cat: 'Tracteur routier', img: SC + 'R1AwvnqWqq6TEBE9K4iiSdRJOSLgub4Lv4REKP05.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
       { brand: 'Chenglong', name: 'Porteur grue 4x2', cat: 'Porteur', img: SC + 'L7XF9H0Wsy9MFTtPKDGWB1rB2MTeSHUdT1iViZ78.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
-      { brand: 'Isuzu', name: 'Série Q', cat: 'Camion poids léger', img: 'https://i.imgur.com/xc8fyUj.jpg', url: 'https://isuzu-cotedivoire.com/' },
+      { brand: 'Isuzu Trucks', name: 'Série N', cat: 'Camion poids léger', img: 'https://i.imgur.com/qrP1yh7.jpg', url: 'https://isuzu-cotedivoire.com/serie-n/' },
+      { brand: 'Isuzu Trucks', name: 'Série Q', cat: 'Camion poids léger', img: 'https://i.imgur.com/xc8fyUj.jpg', url: 'https://isuzu-cotedivoire.com/serie-q/' },
+      { brand: 'Isuzu Trucks', name: 'Série F', cat: 'Camion poids moyen', img: 'https://i.imgur.com/1mpHJZC.jpg', url: 'https://isuzu-cotedivoire.com/serie-f/' },
+      { brand: 'Isuzu Trucks', name: 'Série C&E', cat: 'Camion poids lourd', img: 'https://i.imgur.com/WZYuTTy.jpg', url: 'https://isuzu-cotedivoire.com/serie-ce/' },
+      { brand: 'Isuzu Trucks', name: 'Série Bus', cat: 'Bus', img: 'https://i.imgur.com/bTfbQtr.jpg', url: 'https://isuzu-cotedivoire.com/serie-bus/' },
     ],
   },
 };
+/* Caractéristiques publiées sur suzuki-ci.com et isuzu-cotedivoire.com (relevées en décembre 2026).
+   Rien n'est inventé : un modèle absent de cette liste n'affiche simplement pas de chiffres. */
+const S4 = (places, conso, coffre, sol) => [['Places', places], conso && ['Consommation', conso + ' L/100 km'], coffre && ['Coffre', coffre + ' L'], ['Garde au sol', sol + ' mm']].filter(Boolean);
+const SPECS = {
+  'Suzuki Alto': S4(5, '5,1', 214, 160), 'Suzuki S-Presso': S4(5, '4,9', 239, 180), 'Suzuki Celerio': S4(5, '4,6', 295, 165),
+  'Suzuki Baleno': S4(5, '5,1', 355, 145), 'Suzuki Swift': S4(5, '4,9', 268, 145), 'Suzuki Dzire': S4(5, '4,9', 378, 145),
+  'Suzuki Ertiga': S4(7, '6,2', 0, 180), 'Suzuki Fronx': S4(5, '4,8', 304, 170), 'Suzuki Grand Vitara': S4(5, '6,5', 373, 210),
+  'Suzuki Across': S4(5, '', 0, 210), 'Suzuki Jimny 3 portes': S4(4, '6,3', 85, 210), 'Suzuki Jimny 5 portes': S4(5, '6,3', 211, 210),
+  'Suzuki Jimny': S4(5, '6,3', 211, 210), 'Suzuki Eeco': S4(7, '5,4', 230, 160), 'Suzuki Super Carry': S4(2, '5,3', 0, 160),
+  'Isuzu D-Max': [['Places', '2 à 5'], ['Puissance', '136 à 177 ch'], ['Remorquage', '1,6 à 3,5 t'], ['Charge utile', '0,9 à 1,2 t']],
+  'Isuzu mu-X': [['Places', 7], ['Puissance', '177 ch'], ['Remorquage', '3 t'], ['Charge utile', '0,6 t']],
+  'Isuzu Trucks Série N': [['PTAC', '3,3 à 8 t'], ['Puissance', '78 à 115 ch']],
+  'Isuzu Trucks Série Q': [['PTAC', '4,1 à 5,2 t'], ['Puissance', '57 kW']],
+  'Isuzu Trucks Série F': [['PTAC', '10,4 à 25 t'], ['Puissance', '190 à 280 ch']],
+  'Isuzu Trucks Série C&E': [['PTAC', '33 à 41 t'], ['Puissance', '390 à 460 ch']],
+  'Isuzu Trucks Série Bus': [['Places', '26 à 49'], ['Puissance', '115 à 240 ch']],
+};
+const specsOf = m => SPECS[m.brand + ' ' + m.name] || [];
+// Types servant aux filtres, déduits de la catégorie affichée
+const TYPES = [['Citadine', /citadine/i], ['Berline', /berline/i], ['SUV', /suv|crossover|tout-terrain$/i], ['7 places', /7 places/i], ['Pick-up', /pick-up/i], ['Utilitaire', /utilitaire|ludospace/i], ['Hybride et électrique', /hybride|électrique/i],
+  ['Tracteur', /tracteur/i], ['Benne', /benne/i], ['Bus', /bus$/i], ['Camion', /camion|porteur|chantier|distribution|extrême/i]];
+const typesOf = m => TYPES.filter(([, r]) => r.test(m.cat)).map(t => t[0]);
 // Lier le showroom aux rendus 360° disponibles
 MODELS.forEach(m => { const c = CATALOG.vl.items.find(x => x.brand === m.brand && x.name === m.name); if (c && c.spin) { m.spin = c.spin; m.spinNote = c.spinNote; } });
 
@@ -1135,7 +1369,18 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Âge de SOCIDA, recalculé chaque année à partir de sa création */
 const AGE = new Date().getFullYear() - 1974;
 $$('[data-age]').forEach(e => { e.textContent = AGE; });
-$$('[data-agecount]').forEach(e => { e.dataset.count = AGE; });
+$$('[data-agecount]').forEach(e => { e.dataset.count = AGE; e.firstChild.nodeValue = AGE; });
+
+/* ---------- À brancher par SOCIDA ----------
+   WHATSAPP : numéro international sans + ni espaces (ex. 225XXXXXXXXXX). Vide = bouton masqué.
+   FORM_ENDPOINT : adresse qui reçoit les demandes (POST JSON). Vide = le visiteur envoie lui-même par email. */
+const WHATSAPP = '';
+const FORM_ENDPOINT = '';
+const MAILS = { Atelier: 'sav.socida@gbh.fr', default: 'service.commercial@gbh.fr' };
+
+// Image indisponible : on masque l'icône cassée, le fond et le texte restent
+addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('ko'); }, true);
+addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.classList.remove('ko'); }, true);
 const SP = "https://www.socida-ci.com/storage/public/";
 const SERVICES = [
   { k: 'vl', wide: true, t: 'Véhicules légers', p: 'Berlines, SUV et pick-ups Renault, Suzuki, Isuzu et Geely, neufs, avec garantie constructeur.',
@@ -1143,11 +1388,11 @@ const SERVICES = [
     more: [['Renault', 'Citadines, SUV, utilitaires'], ['Suzuki', 'Jimny, Swift, SUV'], ['Isuzu', 'Pick-up D-Max'], ['Geely', 'SUV thermiques et NEV']] },
   { k: 'vi', wide: true, t: 'Véhicules industriels', p: 'Utilitaires, camions, bus et chariots élévateurs pour faire tourner votre activité.',
     ico: '<path d="M2 16V6h11v10M13 9h4l4 4v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Manutention', 'Chariots élévateurs']] },
-  { k: 'jc', img: SP + 'header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', gal: ['header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', 'location_gammes/W3mK6s5jx4VsdZVLot5XJEF5MpH59KNfvOwed11M.jpg', 'location_gammes/g4vw0SkVPCFawg4WXTKoWr89jRLcXob2db7sdMqj.jpg', 'location_gammes/IFy4lOF9QdqGprGoceI9rl0s2XYcK2BhGbP4sNtI.jpg'], t: 'Jumbo Car', p: 'Location courte durée, pour un séjour, un événement ou un besoin ponctuel.',
+    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Manutention', 'Chariots élévateurs HELI']] },
+  { k: 'jc', site: 'https://www.jumbocar-ci.com/', logo: 'home_brands/huPBoHXcpnm2wEMLI1hFkQtsXDliJ65D4xzDdEbA.png', img: SP + 'header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', gal: ['header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', 'location_gammes/W3mK6s5jx4VsdZVLot5XJEF5MpH59KNfvOwed11M.jpg', 'location_gammes/g4vw0SkVPCFawg4WXTKoWr89jRLcXob2db7sdMqj.jpg', 'location_gammes/IFy4lOF9QdqGprGoceI9rl0s2XYcK2BhGbP4sNtI.jpg'], t: 'Jumbo Car', p: 'Location courte durée, pour un séjour, un événement ou un besoin ponctuel.',
     ico: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
     more: [['Durée', 'Jour, semaine, mois'], ['Pour qui', 'Particuliers et entreprises'], ['Usage', 'Tourisme, mission, événement']] },
-  { k: 'sl', img: SP + 'header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', gal: ['header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', 'location_gammes/miwOcKgTy289Gajk7fbY3RG7pC5QZzx4OFtsVRYG.jpg', 'location_gammes/m9Zlg6jbFXOBQnsqUGTLOvqFcX5iHgSO8LaAM2jD.jpg', 'location_gammes/oYueSQz5OM0npGUdMWt0nbcutFoJJh4uYFR1ebZ4.jpg'], t: 'System Lease', p: 'Location longue durée et gestion optimale des flottes d’entreprise.',
+  { k: 'sl', site: 'https://www.systemlease.fr/cote-divoire/', logo: 'home_brands/Su8X6DmhhxnTU66fcltO1NiH0LX45SJIYtGVVqJq.png', img: SP + 'header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', gal: ['header_images/Qq0IuyVNKWQ8mKrbd2okHdCk3hkoiRs0yetKyuJb.jpg', 'location_gammes/miwOcKgTy289Gajk7fbY3RG7pC5QZzx4OFtsVRYG.jpg', 'location_gammes/m9Zlg6jbFXOBQnsqUGTLOvqFcX5iHgSO8LaAM2jD.jpg', 'location_gammes/oYueSQz5OM0npGUdMWt0nbcutFoJJh4uYFR1ebZ4.jpg'], t: 'System Lease', p: 'Location longue durée et gestion optimale des flottes d’entreprise.',
     ico: '<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>',
     more: [['Offre', 'Location longue durée'], ['Inclus', 'Gestion de flotte'], ['Pour qui', 'Entreprises et institutions']] },
   { k: 'at', img: SP + 'service_images/4NHtds2ldWFsyepprJXh2VmVXqYpvBGKjh8f4Fa6.jpg', gal: ['service_images/4NHtds2ldWFsyepprJXh2VmVXqYpvBGKjh8f4Fa6.jpg', 'service_images/k6aZ1dsDYcflI5k4uDaKGXFeEqwx0GoxMGihNZob.jpg', 'header_images/3kNtVFHUYlAYGn2kDFegUdbpyYP1ZsfdaDw23i81.jpg', 'service_images/RmnzhSGwhL3h7RvPn5pLErrBqlALH6GmbvFljIF9.jpg'], t: 'Atelier & SAV', p: 'Entretien, diagnostic et réparation par des techniciens formés aux marques.',
@@ -1159,12 +1404,15 @@ const PIECES = { k: 'pr', img: SP + 'service_images/cNrVLFMKr3tmGJnGiK84MAjK1vxA
   more: [['Origine', 'Pièces constructeur'], ['Disponibilité', 'Magasin dédié'], ['Pour', 'VL et VI']] };
 SERVICES.push(PIECES);
 
+// Source : page Contacts de socida-ci.com (adresses, services et coordonnées GPS)
 const AGENCES = [
-  ['Siège · Showroom', 'Avenue Amadou Thiam, Zone 4'],
-  ['Agence', 'Boulevard Félix Houphouët-Boigny'],
-  ['Agence', 'Bd Philippe Grégoire Yacé, Zone 3'],
-  ['Site industriel', 'Route principale, zone industrielle'],
+  { t: 'Siège', v: 'Abidjan', a: 'Avenue Amadou Thiam, Zone 4', d: 'Showrooms Renault et Suzuki, pièces, atelier, carrosserie', tel: '27 21 21 40 00', p: [5.296509, -3.982620] },
+  { t: 'VGE', v: 'Abidjan', a: 'Bd Félix Houphouët-Boigny', d: 'Showroom Geely, location, atelier', tel: '27 21 21 40 00', p: [5.302305, -3.992603] },
+  { t: 'Bd de Marseille', v: 'Abidjan', a: 'Bd Philippe Grégoire Yacé, Zone 3', d: 'Showroom Isuzu, Socida Parts Solutions', tel: '27 21 21 40 00', p: [5.288624, -3.976702] },
+  { t: 'San-Pédro', v: 'San-Pédro', a: 'Route principale, zone industrielle', d: 'Showroom, pièces, atelier, location', tel: '27 34 70 12 01', p: [4.754766, -6.642480] },
 ];
+const routeUrl = p => 'https://www.google.com/maps/dir/?api=1&destination=' + p.join(',');
+const telUrl = t => 'tel:+225' + t.replace(/\D/g, '');
 
 /* ---------- Construction du DOM dynamique ---------- */
 const bento = $('#bento');
@@ -1186,20 +1434,21 @@ SERVICES.forEach((s, i) => {
     b.addEventListener('click', () => openCatalog(s.k, b));
   } else b.addEventListener('click', () => grow(b, `
     <div class="eyebrow">Services SOCIDA</div><h3>${s.t}</h3><p class="lead">${s.p}</p>
-    ${s.gal ? '<div class="svc-gal">' + s.gal.map((g, j) => '<img src="' + SP + g + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="--j:' + j + '">').join('') + '</div>' : ''}
+    ${s.logo ? '<img class="svc-logo" src="' + SP + s.logo + '" alt="' + s.t + '" referrerpolicy="no-referrer">' : ''}${s.gal ? '<div class="svc-gal">' + s.gal.map((g, j) => '<img src="' + SP + g + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="--j:' + j + '">').join('') + '</div>' : ''}
     <ul>${s.more.map(([a, c]) => `<li><span>${a}</span><b>${c}</b></li>`).join('')}</ul>
-    <div class="row"><button class="btn btn-red" data-jump="rdv" data-close>Être rappelé <span class="arr">→</span></button><button class="btn btn-ghost" data-close>Fermer</button></div>`));
+    <div class="row"><button class="btn btn-red" data-form="${s.k === 'at' ? 'Atelier' : s.k === 'pr' ? 'Devis' : 'Location'}" data-msg="${s.t}">Faire une demande <span class="arr">→</span></button>${s.site ? '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + s.site + '">Site ' + s.t + ' ↗</a>' : ''}</div>`));
   bento.appendChild(b);
 });
-$('#agList').innerHTML = AGENCES.map(([a, b], i) => `
-  <div class="ag-item"><span class="k">0${i + 1}</span><div><h4>${a}</h4><span>${b} · Abidjan</span></div>
-  <a class="go" target="_blank" rel="noopener" aria-label="Itinéraire" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('SOCIDA ' + b + ' Abidjan')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
+$('#agList').innerHTML = AGENCES.map((g, i) => `
+  <div class="ag-item" data-ag="${i}"><span class="k">0${i + 1}</span><button class="ag-main" aria-label="Voir ${g.t} sur la carte"><h3>${g.t}</h3><span>${g.a} · ${g.v}</span><span>${g.d}</span></button>
+  <a class="go" aria-label="Appeler ${g.t}, ${g.tel}" href="${telUrl(g.tel)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+  <a class="go" target="_blank" rel="noopener" aria-label="Itinéraire vers ${g.t}" href="${routeUrl(g.p)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>`).join('');
 
 /* ---------- Showroom (photos officielles) ---------- */
 const tabs = $('#srTabs'), brandsEl = $('#srBrands');
 let brandF = 'Toutes';
-const BRANDS = ['Toutes', 'Suzuki', 'Geely', 'Renault'];
-brandsEl.innerHTML = BRANDS.map(b => '<button class="chipbtn' + (b === brandF ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('');
+const BRANDS = ['Toutes', 'Suzuki', 'Geely', 'Renault', 'Isuzu'];
+brandsEl.innerHTML = BRANDS.map(b => '<button class="chipbtn' + (b === brandF ? ' on' : '') + '" data-b="' + b + '">' + b + '</button>').join('') + '<button class="chipbtn all" data-cat="vl">Voir les ' + CATALOG.vl.items.length + ' modèles</button><button class="chipbtn all" data-cat="vi">Véhicules industriels</button>';
 function renderTabs() {
   tabs.innerHTML = MODELS.map((m, i) => (brandF === 'Toutes' || m.brand === brandF) ? '<button class="tab' + (i === W3.sel ? ' on' : '') + '" role="tab" data-i="' + i + '"><small>' + m.brand + '</small>' + m.name + '</button>' : '').join('');
 }
@@ -1214,18 +1463,18 @@ function showModel(i) {
   $('#srName').textContent = m.name;
   $('#srSub').textContent = m.sub;
   $('#srTag').textContent = m.tag;
-  $('#srSpecs').innerHTML = [['Catégorie', m.cat], ['Marque', m.brand], ['Distributeur', 'SOCIDA']].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
-  $('#srLink').href = m.url;
+  const sp = specsOf(m).slice(0, 3);
+  $('#srSpecs').innerHTML = (sp.length ? sp : [['Catégorie', m.cat], ['Marque', m.brand], ['Distributeur', 'SOCIDA']]).map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
+  [i + 1, i - 1].forEach(j => preload(MODELS[(j + MODELS.length) % MODELS.length].img));
   W3.setModel(i);
   sync360();
   renderTabs();
   const on = tabs.querySelector('.on'); if (on) tabs.scrollLeft = on.offsetLeft - 18;
-  $('#tryBtn').dataset.state = 'idle';
 }
 function step(d) { const v = visibleIdx(); const k = v.indexOf(W3.sel); showModel(v[((k < 0 ? 0 : k + d) + v.length) % v.length]); }
 tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) showModel(+t.dataset.i); });
 brandsEl.addEventListener('click', e => {
-  const b = e.target.closest('.chipbtn'); if (!b) return;
+  const b = e.target.closest('.chipbtn'); if (!b || b.dataset.cat) return;
   brandF = b.dataset.b;
   $$('.chipbtn', brandsEl).forEach(x => x.classList.toggle('on', x === b));
   const v = visibleIdx(); showModel(v.includes(W3.sel) ? W3.sel : v[0]);
@@ -1250,12 +1499,14 @@ function runState(btn, ms = 750, hold = 2600) {
     res(true);
   }, ms));
 }
-$('#tryBtn').onclick = e => runState(e.currentTarget);
+const askModel = besoin => { const m = MODELS[W3.sel]; openForm({ besoin, marque: m.brand, modele: m.name }); };
+$('#tryBtn').onclick = () => askModel('Essai');
+$('#quoteBtn').onclick = () => askModel('Devis');
 $('#ficheBtn').onclick = e => {
   const m = MODELS[W3.sel];
   grow(e.currentTarget, '<div class="eyebrow">' + m.brand + ' · ' + m.sub + '</div><h3>' + m.name + '</h3><img class="grow-img" referrerpolicy="no-referrer" src="' + m.img + '" alt="' + m.brand + ' ' + m.name + '"><p class="lead">' + m.tag + '</p>' +
-    '<ul><li><span>Catégorie</span><b>' + m.cat + '</b></li><li><span>Garantie</span><b>Constructeur, via SOCIDA</b></li><li><span>Entretien</span><b>Ateliers SOCIDA agréés</b></li></ul>' +
-    '<div class="row"><button class="btn btn-red" data-jump="rdv" data-close>Demander un devis <span class="arr">→</span></button><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + m.url + '">Fiche officielle ↗</a></div>');
+    '<ul><li><span>Catégorie</span><b>' + m.cat + '</b></li>' + specsOf(m).map(([a, b]) => '<li><span>' + a + '</span><b>' + b + '</b></li>').join('') + '<li><span>Garantie</span><b>Constructeur, via SOCIDA</b></li><li><span>Entretien</span><b>Ateliers SOCIDA agréés</b></li></ul>' +
+    '<div class="row"><button class="btn btn-red" data-form="Devis" data-marque="' + m.brand + '" data-modele="' + m.name + '">Demander un devis <span class="arr">→</span></button><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + m.url + '">Fiche officielle ↗</a></div>');
 };
 
 /* ---------- Fais grandir l'élément + une chose à la fois ---------- */
@@ -1266,6 +1517,7 @@ function grow(from, html) {
   const r = from.getBoundingClientRect();
   const el = document.createElement('div');
   el.className = 'grow';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   el.innerHTML = `<button class="x" data-close aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="grow-in">${html}</div>`;
   const fw = Math.min(720, innerWidth - 24);
   el.style.cssText = `left:-9999px;top:0;width:${fw}px;visibility:hidden`;
@@ -1318,7 +1570,8 @@ $$('[data-reveal]').forEach(el => io.observe(el));
 function countUp(root) {
   $$('[data-count]', root).forEach(el => {
     const end = +el.dataset.count, sup = el.querySelector('sup')?.outerHTML || '';
-    const start = end > 1000 ? 1900 : 0, t0 = performance.now(), dur = 1400;
+    if (REDUCED) return;
+    const start = end > 1000 ? end - 60 : Math.ceil(end * .5), t0 = performance.now(), dur = 1400;
     const tick = now => {
       const k = clamp((now - t0) / dur), v = Math.round(lerp(start, end, easeOut(k)));
       el.innerHTML = v + sup;
@@ -1328,44 +1581,130 @@ function countUp(root) {
   });
 }
 
-/* ---------- RDV : une question à la fois ---------- */
-{
-  const form = $('#rdvForm'), steps = $$('.step', form), dots = $$('#dots i'), back = $('#backBtn'), send = $('#sendBtn');
-  const data = {}; let cur = 0;
-  const go = n => {
-    steps[cur].classList.remove('on'); steps[cur].classList.toggle('out', n > cur);
+/* ---------- Demande (essai, devis, atelier, location) : une question à la fois ---------- */
+const telCI = v => { // numéro ivoirien à 10 chiffres, ou numéro étranger précédé de +
+  let d = v.replace(/[^\d+]/g, '');
+  d = d.replace(/^(\+|00)225/, '');
+  if (/^(01|05|07|21|25|27)\d{8}$/.test(d)) return '+225 ' + d.replace(/(\d\d)(?=\d)/g, '$1 ');
+  if (/^(\+|00)(?!225)[1-9]\d{7,13}$/.test(d)) return d;
+  return '';
+};
+const openForm = (() => {
+  const form = $('#rdvForm'), box = $('.steps', form), steps = $$('.step', form), dots = $$('#dots i'), back = $('#backBtn'), send = $('#sendBtn');
+  let data = {}, cur = 0, busy = false;
+  const F = k => $('input[name="' + k + '"]', form);
+  const fit = () => { const s = steps[cur], l = s.lastElementChild; box.style.height = Math.max(290, l.offsetTop + l.offsetHeight + 6) + 'px'; };
+  const go = (n, focus = true) => {
     cur = n;
-    steps.forEach((s, i) => { if (i !== cur) s.classList.toggle('out', i < cur); });
-    steps[cur].classList.add('on'); steps[cur].classList.remove('out');
+    steps.forEach((s, i) => { s.classList.toggle('on', i === cur); s.classList.toggle('out', i < cur); s.inert = i !== cur; });
     dots.forEach((d, i) => d.classList.toggle('on', i <= Math.min(cur, 3)));
-    $('#stepLbl').textContent = cur < 4 ? `Étape ${cur + 1} / 4` : 'Confirmé';
+    $('#stepLbl').textContent = cur < 4 ? `Étape ${cur + 1} / 4` : 'Terminé';
     back.hidden = cur === 0 || cur === 4;
     send.hidden = cur !== 3;
-    if (cur === 3) setTimeout(() => $('input[name="nom"]', form).focus({ preventScroll: true }), 300);
+    fit();
+    if (focus) setTimeout(() => (cur === 3 ? F('nom') : cur === 4 ? $('#okTitle') : $('.choice', steps[cur])).focus({ preventScroll: true }), 320);
+  };
+  const paint = () => {
+    $$('.choice', form).forEach(x => { const on = data[x.dataset.k] === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    $('#modeleLead').textContent = data.modele ? 'Votre demande concerne : ' + data.marque + ' ' + data.modele + '.' : 'Pour vous orienter vers le bon service.';
   };
   form.addEventListener('click', e => {
     const c = e.target.closest('.choice'); if (!c) return;
-    $$('.choice', c.parentElement).forEach(x => x.classList.toggle('on', x === c));
-    data[c.dataset.k] = c.dataset.v;
-    setTimeout(() => go(cur + 1), 170);
+    const k = c.dataset.k;
+    if (k === 'marque' && data.marque !== c.dataset.v) delete data.modele;
+    data[k] = c.dataset.v; paint();
+    const next = cur + 1;
+    setTimeout(() => go(next), 170);
   });
   back.onclick = () => go(cur - 1);
-  const d = $('input[name="date"]', form), t = new Date(Date.now() + 864e5);
-  d.min = t.toISOString().slice(0, 10);
+
+  // contrôles des champs, avec un message clair sous chacun
+  const iso = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  F('date').min = iso(Date.now() + 864e5);
+  const CHECK = {
+    nom: () => F('nom').value.trim().length >= 3 ? '' : 'Indiquez votre nom complet.',
+    tel: () => !F('tel').value.trim() ? 'Indiquez votre numéro.' : telCI(F('tel').value) ? '' : 'Numéro invalide : 10 chiffres commençant par 01, 05, 07, 21, 25 ou 27.',
+    date: () => { const v = F('date').value; if (!v) return 'Choisissez une date.'; if (v < F('date').min) return 'Choisissez une date à partir de demain.'; return new Date(v + 'T12:00').getDay() === 0 ? 'Les agences sont fermées le dimanche.' : ''; },
+  };
+  const check = k => {
+    const f = F(k), m = CHECK[k]();
+    f.classList.toggle('bad', !!m); f.setAttribute('aria-invalid', !!m);
+    $('#e' + k[0].toUpperCase() + k.slice(1)).textContent = m; fit();
+    return !m;
+  };
+  Object.keys(CHECK).forEach(k => { F(k).addEventListener('blur', () => { if (F(k).value) check(k); }); F(k).addEventListener('input', () => { if (F(k).classList.contains('bad')) check(k); }); });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const nom = $('input[name="nom"]', form), tel = $('input[name="tel"]', form);
-    let ok = true;
-    for (const [f, cond] of [[nom, nom.value.trim().length > 1], [tel, tel.value.replace(/\D/g, '').length >= 8]]) { f.classList.toggle('bad', !cond); if (!cond) ok = false; }
-    if (!ok) return;
-    // Prototype : aucune donnée n'est envoyée. Brancher ici l'API ou le CRM de SOCIDA.
-    if (await runState(send, 900, 0)) {
-      $('#recap').innerHTML = [data.profil, data.marque, data.besoin, d.value && new Date(d.value).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })]
-        .filter(Boolean).map(x => `<span class="chip">${x}</span>`).join('');
-      $('#okMsg').textContent = `Merci ${nom.value.trim().split(' ')[0]}. Un conseiller SOCIDA vous rappelle au ${tel.value} pour confirmer le créneau.`;
-      setTimeout(() => go(4), 350);
+    if (busy || cur !== 3) return; // une seule demande à la fois
+    const bad = Object.keys(CHECK).filter(k => !check(k));
+    if (bad.length) { F(bad[0]).focus(); return; }
+    busy = true; send.disabled = true;
+    const nom = F('nom').value.trim(), tel = telCI(F('tel').value), msg = F('msg').value.trim();
+    const jour = new Date(F('date').value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const vehicule = [data.marque, data.modele].filter(Boolean).join(' ');
+    let sent = false;
+    if (FORM_ENDPOINT) {
+      send.dataset.state = 'load';
+      try { sent = (await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, nom, tel, date: F('date').value, message: msg }) })).ok; } catch (_) {}
     }
+    send.dataset.state = 'idle';
+    $('#recap').replaceChildren(...[data.besoin, vehicule, data.profil, jour, tel].filter(Boolean).map(x => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = x; return c; }));
+    $('#okTitle').textContent = sent ? 'Demande reçue.' : 'Votre demande est prête.';
+    $('#okMsg').textContent = sent ? `Merci ${nom}. Un conseiller SOCIDA vous rappelle au ${tel}.` : `Merci ${nom}. Rien n'est encore envoyé : choisissez l'email, déjà rédigé, ou appelez directement.`;
+    const body = ['Bonjour,', '', 'Demande : ' + data.besoin, 'Véhicule : ' + vehicule, 'Profil : ' + data.profil, 'Date souhaitée : ' + jour, msg && 'Précision : ' + msg, '', nom, tel].filter(x => x !== '' || true).filter(x => x !== undefined && x !== false).join('\r\n');
+    $('#okMail').href = 'mailto:' + (MAILS[data.besoin] || MAILS.default) + '?subject=' + encodeURIComponent(data.besoin + ' · ' + vehicule) + '&body=' + encodeURIComponent(body);
+    $('#okMail').hidden = sent;
+    go(4);
+    busy = false; send.disabled = false;
   });
+  $('#okNew').onclick = () => { data = {}; form.reset(); paint(); go(0); };
+  addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  go(0, false);
+  // Ouvre le formulaire prérempli, à la première question encore sans réponse
+  return ({ besoin, marque, modele, msg } = {}) => {
+    if (cur === 4) { data = {}; form.reset(); }
+    if (besoin) data.besoin = besoin;
+    if (marque) { data.marque = marque; data.modele = modele; }
+    if (msg) F('msg').value = msg;
+    paint();
+    go(!data.besoin ? 0 : !data.marque ? 1 : !data.profil ? 2 : 3, false);
+    closeTalk(); if (growEl) closeGrow(); closeViewer(); closeCatalog();
+    jump('rdvForm');
+  };
+})();
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-form]');
+  if (f) return openForm({ besoin: f.dataset.form, marque: f.dataset.marque, modele: f.dataset.modele, msg: f.dataset.msg });
+  const c = e.target.closest('button[data-cat]');
+  if (c && !c.closest('.catalog')) openCatalog(c.dataset.cat, c, c.dataset.brand);
+});
+
+/* ---------- Contact flottant ---------- */
+const talkBtn = $('#talkBtn'), talkPop = $('#talkPop');
+function closeTalk() { talkPop.hidden = true; talkBtn.setAttribute('aria-expanded', false); }
+talkBtn.onclick = () => { talkPop.hidden = !talkPop.hidden; talkBtn.setAttribute('aria-expanded', !talkPop.hidden); };
+document.addEventListener('click', e => { if (!e.target.closest('#talk')) closeTalk(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !talkPop.hidden) { closeTalk(); talkBtn.focus(); } });
+if (WHATSAPP) { $('#talkWa').hidden = false; $('#talkWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Bonjour, je souhaite parler à un conseiller SOCIDA.'); }
+
+/* ---------- Simulateur de financement (indicatif) ---------- */
+{
+  const fcfa = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+  const calc = () => {
+    const prix = +$('#fPrix').value, app = +$('#fApp').value / 100, n = +$('#fDur').value, r = clamp(+$('#fTaux').value || 0, 0, 30) / 1200;
+    const cap = prix * (1 - app), m = r ? cap * r / (1 - Math.pow(1 + r, -n)) : cap / n;
+    $('#fPrixO').textContent = fcfa(prix);
+    $('#fAppO').textContent = fcfa(prix * app) + ' (' + Math.round(app * 100) + ' %)';
+    $('#fDurO').textContent = n + ' mois';
+    $('#fMens').textContent = fcfa(m);
+    $('#fDet').textContent = 'Montant financé : ' + fcfa(cap) + ' · Coût du crédit : ' + fcfa(m * n - cap);
+  };
+  $('#finForm').addEventListener('input', calc);
+  $('#finForm').addEventListener('submit', e => e.preventDefault());
+  $('#fBtn').onclick = () => openForm({ besoin: 'Devis', msg: 'Financement : ' + $('#fPrixO').textContent + ', apport ' + $('#fApp').value + ' %, ' + $('#fDurO').textContent });
+  calc();
 }
 
 /* =========================================================
@@ -1397,7 +1736,7 @@ function jump(target) {
   cutEl.style.transition = 'opacity .18s'; cutEl.style.opacity = 1;
   setTimeout(() => {
     let y = 0;
-    if (target !== 'top') { const el = document.getElementById(target); y = el.getBoundingClientRect().top + scrollY - bounce.x; if (target === 'showroom') y += 0; }
+    if (target !== 'top') { const el = document.getElementById(target); y = el.getBoundingClientRect().top + scrollY - bounce.x; if (target === 'rdvForm') { y -= 100; el.classList.add('in'); } }
     scrollTo({ top: y, behavior: 'instant' });
     S.y = S.ys = y;
     setTimeout(() => { cutEl.style.opacity = ''; cutEl.style.transition = ''; jumping = false; }, 90);
@@ -1571,13 +1910,15 @@ function frame(now) {
   } else {
     let cur = M.secs[0];
     for (const s of M.secs) if (y + M.vh * .5 >= s.y) cur = s;
-    const order = ['Le showroom', 'Services', 'Agences', 'Rendez-vous', 'Abidjan, la nuit'];
+    const order = ['Le showroom', 'Services', 'Financement', 'Agences', 'Rendez-vous', 'Abidjan, la nuit'];
     name = cur.name; idx = 6 + Math.max(0, order.indexOf(cur.name)); prog = remap(y, cur.y - M.vh * .5, cur.y + cur.el.offsetHeight - M.vh * .5);
     if (cur.el === footEl) idx = 1;
   }
   if (chapT.textContent !== name) chapT.textContent = name;
   chapN.textContent = String(idx).padStart(2, '0');
   chapBar.style.transform = `scaleX(${prog.toFixed(3)})`;
+  document.body.classList.toggle('past', y > M.showEnd - M.vh * .5);
+  { const fr = $('#rdv').getBoundingClientRect(); document.body.classList.toggle('in-form', fr.top < innerHeight * .6 && fr.bottom > innerHeight * .4); }
   { const sr = showEl.getBoundingClientRect(); document.body.classList.toggle('in-show', sr.top < innerHeight * .5 && sr.bottom > innerHeight * .5); }
   mCta.classList.toggle('hide', tc < .1 || (y > M.footTop - M.vh));
   frameN++;
@@ -1585,7 +1926,7 @@ function frame(now) {
 }
 
 /* --- Crédits photo (licences libres) --- */
-$("#credits").innerHTML = "Photos d'Abidjan : Wikimedia Commons, " + CREDITS.map(c => c[0] + " © " + c[1] + " (" + c[2] + ")").join(" · ") + ". Photos des véhicules : sites officiels Suzuki, Geely et Renault Côte d'Ivoire (SOCIDA).";
+$("#credits").innerHTML = "Photos d'Abidjan : Wikimedia Commons, " + CREDITS.map(c => c[0] + " © " + c[1] + " (" + c[2] + ")").join(" · ") + ". Photos des véhicules : sites officiels Suzuki, Geely, Renault et Isuzu Côte d'Ivoire, Renault Trucks et SOCIDA. Fond de carte : OpenStreetMap.";
 
 /* --- Démarrage : précharge les vraies photos --- */
 const loopEl = document.createElement('div');
@@ -1598,17 +1939,17 @@ async function boot() {
   measure();
   showModel(0);
   updateBeats(0);
-  const list = [...SCENES.map(s => s.src), OUTRO, MODELS[0].img];
+  // on n'attend que la première photo et la suivante : les autres arrivent en arrière-plan
+  const list = SCENES.slice(0, 2).map(s => s.src);
   let done = 0;
   const step = () => { done++; bar.style.transform = `scaleX(${(done / list.length).toFixed(3)})`; };
   await Promise.race([
     Promise.all(list.map(src => preload(src).then(step))),
-    new Promise(r => setTimeout(r, 12000)),
+    new Promise(r => setTimeout(r, 6000)),
   ]);
   SCENES.forEach(s => { s.img.src = s.src; });
   outroEl.firstChild.src = OUTRO;
   loopEl.firstChild.src = LOOP;
-  MODELS.slice(1).forEach(m => preload(m.img));
   if (document.fonts) await document.fonts.ready;
   bar.style.transform = 'scaleX(1)';
   measure();
@@ -1630,19 +1971,19 @@ scrollTo(0, 0);
    Catalogue par catégorie + visionneuse 360°
    ========================================================= */
 const catEl = $('#catalog'), vwEl = $('#viewer');
-let catKey = null, catBrand = 'Toutes', vwList = [], vwIdx = 0, catFrom = null;
+let catKey = null, catBrand = 'Toutes', catType = 'Tous', vwList = [], vwIdx = 0, catFrom = null;
 
 function lockPage(on) { document.body.classList.toggle('modal-open', on); }
 
 /* ---------- Grille du catalogue ---------- */
-function openCatalog(key, from) {
+const chip = (v, on, txt = v) => `<button class="chipbtn${on ? ' on' : ''}" aria-pressed="${on}" data-v="${v}">${txt}</button>`;
+const catList = () => CATALOG[catKey].items.filter(i => (catBrand === 'Toutes' || i.brand === catBrand) && (catType === 'Tous' || typesOf(i).includes(catType)));
+function openCatalog(key, from, brand) {
   const C = CATALOG[key]; if (!C) return;
-  catKey = key; catBrand = 'Toutes'; catFrom = from || null;
-  const brands = ['Toutes', ...new Set(C.items.map(i => i.brand))];
+  catKey = key; catType = 'Tous'; catFrom = from || catFrom;
+  catBrand = brand && C.items.some(i => i.brand === brand) ? brand : 'Toutes';
   $('#catTitle').textContent = C.title;
   $('#catLead').textContent = C.lead;
-  $('#catCount').textContent = C.items.length + ' modèles';
-  $('#catBrands').innerHTML = brands.map(b => `<button class="chipbtn${b === catBrand ? ' on' : ''}" data-b="${b}">${b}</button>`).join('');
   renderCatalog();
   catEl.scrollTop = 0;
   catEl.classList.add('on');
@@ -1650,32 +1991,37 @@ function openCatalog(key, from) {
   setTimeout(() => $('#catClose').focus({ preventScroll: true }), 60);
 }
 function renderCatalog() {
-  const C = CATALOG[catKey];
-  const list = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
+  const C = CATALOG[catKey], list = catList();
+  const pool = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
+  const types = TYPES.map(t => t[0]).filter(t => pool.some(i => typesOf(i).includes(t)));
+  $('#catCount').textContent = list.length + (list.length > 1 ? ' modèles' : ' modèle');
+  $('#catKind').innerHTML = Object.keys(CATALOG).map(k => chip(k, k === catKey, CATALOG[k].title)).join('');
+  $('#catBrands').innerHTML = ['Toutes', ...new Set(C.items.map(i => i.brand))].map(b => chip(b, b === catBrand)).join('');
+  $('#catTypes').innerHTML = ['Tous', ...types].map(t => chip(t, t === catType)).join('');
   $('#catGrid').innerHTML = list.map((m, k) => `
-    <button class="vc" data-n="${C.items.indexOf(m)}" style="--k:${k}">
-      <span class="vc-img"><img src="${m.img}" alt="${m.brand} ${m.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+    <article class="vc" data-n="${C.items.indexOf(m)}" style="--k:${k}">
+      <button class="vc-img" data-open aria-label="Découvrir ${m.brand} ${m.name}"><img src="${m.img}" alt="${m.brand} ${m.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
       ${m.spin ? '<span class="vc-360">360°</span>' : ''}
-      <span class="vc-txt"><small>${m.brand}</small><b>${m.name}</b><em>${m.cat}</em></span>
-      <span class="vc-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </button>`).join('');
+      <div class="vc-txt"><small>${m.brand}</small><h3>${m.name}</h3><em>${m.cat}</em>
+        <dl>${specsOf(m).slice(0, 3).map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('')}</dl></div>
+      <div class="vc-act"><button data-open>Découvrir</button><button class="q" data-quote>Demander un devis</button></div>
+    </article>`).join('');
 }
 function closeCatalog() {
+  if (!catEl.classList.contains('on')) return;
   catEl.classList.remove('on');
   if (!vwEl.classList.contains('on')) lockPage(false);
   if (catFrom) catFrom.focus({ preventScroll: true });
 }
-$('#catBrands').addEventListener('click', e => {
-  const b = e.target.closest('.chipbtn'); if (!b) return;
-  catBrand = b.dataset.b;
-  $$('.chipbtn', $('#catBrands')).forEach(x => x.classList.toggle('on', x === b));
-  renderCatalog();
-});
+const refocus = (box, v) => { const b = $$('.chipbtn', $(box)).find(x => x.dataset.v === v); if (b) b.focus({ preventScroll: true }); };
+$('#catKind').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (b) { openCatalog(b.dataset.v); } });
+$('#catBrands').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (!b) return; catBrand = b.dataset.v; catType = 'Tous'; renderCatalog(); refocus('#catBrands', catBrand); });
+$('#catTypes').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (!b) return; catType = b.dataset.v; renderCatalog(); refocus('#catTypes', catType); });
 $('#catGrid').addEventListener('click', e => {
   const c = e.target.closest('.vc'); if (!c) return;
-  const C = CATALOG[catKey];
-  const list = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
-  openViewer(list, list.indexOf(C.items[+c.dataset.n]));
+  const m = CATALOG[catKey].items[+c.dataset.n];
+  if (e.target.closest('[data-quote]')) return openForm({ besoin: 'Devis', marque: m.brand, modele: m.name });
+  if (e.target.closest('[data-open]')) { const list = catList(); openViewer(list, list.indexOf(m)); }
 });
 $('#catClose').onclick = closeCatalog;
 
@@ -1691,12 +2037,15 @@ function openViewer(list, i) {
   setTimeout(() => $('#vwClose').focus({ preventScroll: true }), 60);
 }
 function closeViewer() {
+  if (!vwEl.classList.contains('on')) return;
   vwEl.classList.remove('on');
   spin.token++;
   if (!catEl.classList.contains('on')) lockPage(false);
 }
 function showViewer() {
   const m = vwList[vwIdx];
+  setZoom(1);
+  $('#vwSpec').textContent = specsOf(m).map(([a, b]) => a + ' : ' + b).join('  ·  ');
   $('#vwBrand').textContent = m.brand;
   $('#vwName').textContent = m.name;
   $('#vwCat').textContent = m.cat;
@@ -1764,6 +2113,11 @@ function setFrame(f) {
   $('#vwDeg').textContent = Math.round((f - 1) * 10) + '°';
   $('#vwDial').style.transform = `rotate(${(f - 1) * 10}deg)`;
 }
+// Zoom ×1, ×1,5, ×2
+let zoom = 1;
+function setZoom(z) { zoom = z; stageV.style.setProperty('--z', z); $('#vwZoom b').textContent = '×' + String(z).replace('.', ','); }
+$('#vwZoom').onclick = () => setZoom(zoom === 1 ? 1.5 : zoom === 1.5 ? 2 : 1);
+
 // Glisser pour tourner (souris et doigt), avec élan
 stageV.addEventListener('pointerdown', e => {
   if (!spin.key) return;
@@ -1798,8 +2152,20 @@ $('#vwRotR').onclick = () => { if (spin.key) { spin.v = 0; spin.f += 3; setFrame
 $('#vwPrev').onclick = () => { vwIdx = (vwIdx - 1 + vwList.length) % vwList.length; vwEl.classList.remove('touched'); showViewer(); };
 $('#vwNext').onclick = () => { vwIdx = (vwIdx + 1) % vwList.length; vwEl.classList.remove('touched'); showViewer(); };
 $('#vwClose').onclick = closeViewer;
-$('#vwQuote').onclick = () => { closeViewer(); closeCatalog(); jump('rdv'); };
+$('#vwQuote').onclick = () => { const m = vwList[vwIdx]; openForm({ besoin: 'Devis', marque: m.brand, modele: m.name }); };
 
+// La touche Tab reste dans la fenêtre ouverte
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const box = vwEl.classList.contains('on') ? vwEl : catEl.classList.contains('on') ? catEl : growEl;
+  if (!box) return;
+  const f = $$('button,a[href],input', box).filter(x => x.offsetParent && !x.disabled);
+  if (!f.length) return;
+  const a = f[0], z = f[f.length - 1], cur = document.activeElement;
+  if (!box.contains(cur)) { e.preventDefault(); a.focus(); }
+  else if (e.shiftKey && cur === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
+}, true);
 addEventListener('keydown', e => {
   if (vwEl.classList.contains('on')) {
     if (e.key === 'Escape') closeViewer();
@@ -1819,15 +2185,36 @@ btn360.onclick = () => {
   if (m.spin) openViewer([{ brand: m.brand, name: m.name, cat: m.cat, url: m.url, img: m.img, spin: m.spin, spinNote: m.spinNote }], 0);
 };
 
-/* ---------- Agences : localisation réelle du siège (Zone 4) ---------- */
-const HQ_Q = 'SOCIDA, Avenue Amadou Thiam, Zone 4, Marcory, Abidjan';
-$('#hqBtn').onclick = e => {
-  const mapBox = $('.map'), live = $('#liveMap'), b = e.currentTarget;
-  if (mapBox.classList.contains('live')) { mapBox.classList.remove('live'); $('.lbl', b).textContent = 'Voir le siège sur la carte'; return; }
-  if (!live.firstChild) live.innerHTML = '<iframe title="Siège SOCIDA, Zone 4, Abidjan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(HQ_Q) + '&z=16&output=embed"></iframe>';
-  mapBox.classList.add('live');
-  $('.lbl', b).textContent = 'Revenir à la carte stylisée';
-};
+/* ---------- Agences : vraie carte interactive (Leaflet + OpenStreetMap) ----------
+   Chargée seulement quand la section approche. Si elle ne charge pas, le plan dessiné reste affiché. */
+const LF = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+let mapP = null, map = null; const pins = [];
+function loadMap() {
+  return mapP || (mapP = new Promise((ok, ko) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = LF + '.css'; css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.append(css);
+    const js = document.createElement('script'); js.src = LF + '.js'; js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = ''; js.onload = ok; js.onerror = ko; document.head.append(js);
+  }).then(() => {
+    map = L.map('liveMap', { scrollWheelZoom: false, zoomControl: true }).setView([5.2958, -3.984], 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    map.attributionControl.setPrefix('Leaflet');
+    AGENCES.forEach((g, i) => {
+      const icon = L.divIcon({ className: 'pin', html: '<i>' + (i + 1) + '</i>', iconSize: [34, 34], iconAnchor: [17, 17] });
+      pins[i] = L.marker(g.p, { icon, title: 'SOCIDA ' + g.t, alt: 'SOCIDA ' + g.t }).addTo(map)
+        .bindPopup('<b>SOCIDA ' + g.t + '</b><br>' + g.a + '<br>' + g.d + '<br>Lun – Ven 07h45 – 17h15, sam. 09h00 – 13h00<br><a href="' + telUrl(g.tel) + '">' + g.tel + '</a> · <a target="_blank" rel="noopener" href="' + routeUrl(g.p) + '">Itinéraire</a>')
+        .on('click', () => markAg(i));
+    });
+    $('.map').classList.add('live');
+  }));
+}
+function markAg(i) { $$('.ag-item').forEach((x, k) => x.classList.toggle('on', k === i)); $('#hqRoute').href = routeUrl(AGENCES[i].p); }
+function showAg(i) {
+  markAg(i);
+  loadMap().then(() => { map.invalidateSize(); map.setView(AGENCES[i].p, 16, { animate: !REDUCED }); pins[i].openPopup(); }).catch(() => open(routeUrl(AGENCES[i].p), '_blank', 'noopener'));
+  if (innerWidth <= 980) $('.map').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+}
+$('#agList').addEventListener('click', e => { if (e.target.closest('.ag-main')) showAg(+e.target.closest('.ag-item').dataset.ag); });
+$('#hqBtn').onclick = () => showAg(0);
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadMap().catch(() => {}); } }, { rootMargin: '600px' }).observe($('.map'));
 
 boot();
 

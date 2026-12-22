@@ -10,7 +10,7 @@ const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const IS_MOBILE = matchMedia('(max-width: 820px)').matches || matchMedia('(pointer: coarse)').matches;
 
-const WM = (file, w = IS_MOBILE ? 1280 : 2560) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + w;
+const WM = (file, w = IS_MOBILE ? 1280 : 1920) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + w;
 const SZ = 'https://www.suzuki-ci.com/uploads/modeles/';
 const GL = 'https://geely.ci/wp-content/uploads/';
 const RN = 'https://www.renault-ci.com/CountriesData/Cote_dIvoire/images/cars/HELIOS/';
@@ -63,6 +63,10 @@ const MODELS = [
     img: GL + '2026/01/new-okavango-thumb.webp', pos: '55% 50%', url: 'https://geely.ci/vehicule/new-okavango/' },
   { brand: 'Geely', name: 'Riddara', sub: 'Pick-up', cat: 'Pick-up', tag: 'Le pick-up nouvelle génération de la galaxie Geely.',
     img: GL + '2026/02/rd6-slider-scaled.webp', pos: '55% 50%', url: 'https://geely.ci/vehicule/riddara/' },
+  { brand: 'Isuzu', name: 'D-Max', sub: 'Pick-up', cat: 'Pick-up', tag: 'Le pick-up de travail et de piste, taillé pour les routes d\'Afrique.',
+    img: 'https://i.imgur.com/ekSmYpR.jpg', pos: '55% 60%', url: 'https://isuzu-cotedivoire.com/isuzu-d-max/' },
+  { brand: 'Isuzu', name: 'mu-X', sub: '7 places', cat: 'SUV 7 places', tag: 'Un grand SUV sept places sur une base robuste.',
+    img: 'https://i.imgur.com/qPlK3nQ.jpg', pos: '55% 60%', url: 'https://isuzu-cotedivoire.com/isuzu-mu-x/' },
   { brand: 'Renault', name: 'Duster', sub: 'SUV', cat: 'SUV', tag: "Le SUV robuste qui ne craint ni les pistes de l'intérieur ni la ville.",
     img: RN + '2024/DusterP1311ph1/Beautyshots/renault-duster-p1311-ph1-beautyshot-desktop-001_ig_w1500_h903.jpg', pos: '55% 50%', url: 'https://www.renault-ci.com/cars/duster-p1311-ph1-en/overview.html' },
   { brand: 'Renault', name: 'Kardian', sub: 'SUV compact', cat: 'SUV compact', tag: 'Le nouveau SUV compact de Renault, moderne et bien équipé.',
@@ -136,7 +140,7 @@ const RT = 'https://www.renault-trucks.fr/sites/default/files/';
 const SZM = 'https://www.suzuki-ci.com/modeles/';
 const CATALOG = {
   vl: {
-    title: 'Véhicules légers', lead: 'Citadines, berlines, SUV, pick-ups et utilitaires légers des marques Suzuki, Geely et Renault, vendus et entretenus par SOCIDA.',
+    title: 'Véhicules légers', lead: 'Citadines, berlines, SUV, pick-ups et utilitaires légers des marques Suzuki, Geely, Renault et Isuzu, vendus et entretenus par SOCIDA.',
     cover: SZ + 'bandeau-jimny5-65e47e62297ba914407618.jpg',
     items: [
       { brand: 'Suzuki', name: 'Alto', cat: 'Citadine économique', img: SZ + 'cover-minuature-66297632654de550333334.jpg', spin: 'alto', url: SZM + 'suzuki-alto-cote-divoire-citadine-economique-socida/20' },
@@ -164,6 +168,8 @@ const CATALOG = {
       { brand: 'Geely', name: 'EX5', cat: 'SUV 100 % électrique', img: GL + '2026/02/geely-ex5-scaled.webp', url: 'https://geely.ci/vehicule/ex5/' },
       { brand: 'Geely', name: 'EX5 EM-i', cat: 'SUV hybride rechargeable', img: GL + '2026/02/ex5-em-i-slider-scaled.webp', url: 'https://geely.ci/vehicule/ex5-em-i/' },
       { brand: 'Geely', name: 'Riddara RD6', cat: 'Pick-up', img: GL + '2026/02/rd6-slider-scaled.webp', url: 'https://geely.ci/vehicule/riddara/' },
+      { brand: 'Isuzu', name: 'D-Max', cat: 'Pick-up', img: 'https://i.imgur.com/ekSmYpR.jpg', url: 'https://isuzu-cotedivoire.com/isuzu-d-max/' },
+      { brand: 'Isuzu', name: 'mu-X', cat: 'SUV 7 places', img: 'https://i.imgur.com/qPlK3nQ.jpg', url: 'https://isuzu-cotedivoire.com/isuzu-mu-x/' },
       { brand: 'Renault', name: 'Kardian', cat: 'SUV compact', img: RN + '2023/HJFph1/KardianSomaca/Beautyshots/renault-kardian-hjf-ph1-somaca-beautyshot-desktop-001_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/hjf-ph1-somaca/overview.html' },
       { brand: 'Renault', name: 'Duster', cat: 'SUV', img: RN + '2024/DusterP1311ph1/Beautyshots/renault-duster-p1311-ph1-beautyshot-desktop-001_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/duster-p1311-ph1-en/overview.html' },
       { brand: 'Renault', name: 'Duster Oroch', cat: 'Pick-up', img: RN + 'DusterOROCH/Beautyshots/renault-duster-oroch-beautyshot-desktop_ig_w1500_h903.jpg', url: 'https://www.renault-ci.com/cars/DusterOROCH/Overview.html' },
@@ -188,9 +194,35 @@ const CATALOG = {
       { brand: 'Chenglong', name: 'Tracteur 6x4', cat: 'Tracteur routier', img: SC + 'VpY0wiZCuCAJwtZpNiVyUfdOasBr2chBYD1T747W.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
       { brand: 'Chenglong', name: 'Tracteur 4x2', cat: 'Tracteur routier', img: SC + 'R1AwvnqWqq6TEBE9K4iiSdRJOSLgub4Lv4REKP05.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
       { brand: 'Chenglong', name: 'Porteur grue 4x2', cat: 'Porteur', img: SC + 'L7XF9H0Wsy9MFTtPKDGWB1rB2MTeSHUdT1iViZ78.jpg', url: 'https://www.socida-ci.com/marques/vehicule-industriels/chenglong' },
-      { brand: 'Isuzu', name: 'Série Q', cat: 'Camion poids léger', img: 'https://i.imgur.com/xc8fyUj.jpg', url: 'https://isuzu-cotedivoire.com/' },
+      { brand: 'Isuzu Trucks', name: 'Série N', cat: 'Camion poids léger', img: 'https://i.imgur.com/qrP1yh7.jpg', url: 'https://isuzu-cotedivoire.com/serie-n/' },
+      { brand: 'Isuzu Trucks', name: 'Série Q', cat: 'Camion poids léger', img: 'https://i.imgur.com/xc8fyUj.jpg', url: 'https://isuzu-cotedivoire.com/serie-q/' },
+      { brand: 'Isuzu Trucks', name: 'Série F', cat: 'Camion poids moyen', img: 'https://i.imgur.com/1mpHJZC.jpg', url: 'https://isuzu-cotedivoire.com/serie-f/' },
+      { brand: 'Isuzu Trucks', name: 'Série C&E', cat: 'Camion poids lourd', img: 'https://i.imgur.com/WZYuTTy.jpg', url: 'https://isuzu-cotedivoire.com/serie-ce/' },
+      { brand: 'Isuzu Trucks', name: 'Série Bus', cat: 'Bus', img: 'https://i.imgur.com/bTfbQtr.jpg', url: 'https://isuzu-cotedivoire.com/serie-bus/' },
     ],
   },
 };
+/* Caractéristiques publiées sur suzuki-ci.com et isuzu-cotedivoire.com (relevées en décembre 2026).
+   Rien n'est inventé : un modèle absent de cette liste n'affiche simplement pas de chiffres. */
+const S4 = (places, conso, coffre, sol) => [['Places', places], conso && ['Consommation', conso + ' L/100 km'], coffre && ['Coffre', coffre + ' L'], ['Garde au sol', sol + ' mm']].filter(Boolean);
+const SPECS = {
+  'Suzuki Alto': S4(5, '5,1', 214, 160), 'Suzuki S-Presso': S4(5, '4,9', 239, 180), 'Suzuki Celerio': S4(5, '4,6', 295, 165),
+  'Suzuki Baleno': S4(5, '5,1', 355, 145), 'Suzuki Swift': S4(5, '4,9', 268, 145), 'Suzuki Dzire': S4(5, '4,9', 378, 145),
+  'Suzuki Ertiga': S4(7, '6,2', 0, 180), 'Suzuki Fronx': S4(5, '4,8', 304, 170), 'Suzuki Grand Vitara': S4(5, '6,5', 373, 210),
+  'Suzuki Across': S4(5, '', 0, 210), 'Suzuki Jimny 3 portes': S4(4, '6,3', 85, 210), 'Suzuki Jimny 5 portes': S4(5, '6,3', 211, 210),
+  'Suzuki Jimny': S4(5, '6,3', 211, 210), 'Suzuki Eeco': S4(7, '5,4', 230, 160), 'Suzuki Super Carry': S4(2, '5,3', 0, 160),
+  'Isuzu D-Max': [['Places', '2 à 5'], ['Puissance', '136 à 177 ch'], ['Remorquage', '1,6 à 3,5 t'], ['Charge utile', '0,9 à 1,2 t']],
+  'Isuzu mu-X': [['Places', 7], ['Puissance', '177 ch'], ['Remorquage', '3 t'], ['Charge utile', '0,6 t']],
+  'Isuzu Trucks Série N': [['PTAC', '3,3 à 8 t'], ['Puissance', '78 à 115 ch']],
+  'Isuzu Trucks Série Q': [['PTAC', '4,1 à 5,2 t'], ['Puissance', '57 kW']],
+  'Isuzu Trucks Série F': [['PTAC', '10,4 à 25 t'], ['Puissance', '190 à 280 ch']],
+  'Isuzu Trucks Série C&E': [['PTAC', '33 à 41 t'], ['Puissance', '390 à 460 ch']],
+  'Isuzu Trucks Série Bus': [['Places', '26 à 49'], ['Puissance', '115 à 240 ch']],
+};
+const specsOf = m => SPECS[m.brand + ' ' + m.name] || [];
+// Types servant aux filtres, déduits de la catégorie affichée
+const TYPES = [['Citadine', /citadine/i], ['Berline', /berline/i], ['SUV', /suv|crossover|tout-terrain$/i], ['7 places', /7 places/i], ['Pick-up', /pick-up/i], ['Utilitaire', /utilitaire|ludospace/i], ['Hybride et électrique', /hybride|électrique/i],
+  ['Tracteur', /tracteur/i], ['Benne', /benne/i], ['Bus', /bus$/i], ['Camion', /camion|porteur|chantier|distribution|extrême/i]];
+const typesOf = m => TYPES.filter(([, r]) => r.test(m.cat)).map(t => t[0]);
 // Lier le showroom aux rendus 360° disponibles
 MODELS.forEach(m => { const c = CATALOG.vl.items.find(x => x.brand === m.brand && x.name === m.name); if (c && c.spin) { m.spin = c.spin; m.spinNote = c.spinNote; } });

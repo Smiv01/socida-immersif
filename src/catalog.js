@@ -2,19 +2,19 @@
    Catalogue par catégorie + visionneuse 360°
    ========================================================= */
 const catEl = $('#catalog'), vwEl = $('#viewer');
-let catKey = null, catBrand = 'Toutes', vwList = [], vwIdx = 0, catFrom = null;
+let catKey = null, catBrand = 'Toutes', catType = 'Tous', vwList = [], vwIdx = 0, catFrom = null;
 
 function lockPage(on) { document.body.classList.toggle('modal-open', on); }
 
 /* ---------- Grille du catalogue ---------- */
-function openCatalog(key, from) {
+const chip = (v, on, txt = v) => `<button class="chipbtn${on ? ' on' : ''}" aria-pressed="${on}" data-v="${v}">${txt}</button>`;
+const catList = () => CATALOG[catKey].items.filter(i => (catBrand === 'Toutes' || i.brand === catBrand) && (catType === 'Tous' || typesOf(i).includes(catType)));
+function openCatalog(key, from, brand) {
   const C = CATALOG[key]; if (!C) return;
-  catKey = key; catBrand = 'Toutes'; catFrom = from || null;
-  const brands = ['Toutes', ...new Set(C.items.map(i => i.brand))];
+  catKey = key; catType = 'Tous'; catFrom = from || catFrom;
+  catBrand = brand && C.items.some(i => i.brand === brand) ? brand : 'Toutes';
   $('#catTitle').textContent = C.title;
   $('#catLead').textContent = C.lead;
-  $('#catCount').textContent = C.items.length + ' modèles';
-  $('#catBrands').innerHTML = brands.map(b => `<button class="chipbtn${b === catBrand ? ' on' : ''}" data-b="${b}">${b}</button>`).join('');
   renderCatalog();
   catEl.scrollTop = 0;
   catEl.classList.add('on');
@@ -22,32 +22,37 @@ function openCatalog(key, from) {
   setTimeout(() => $('#catClose').focus({ preventScroll: true }), 60);
 }
 function renderCatalog() {
-  const C = CATALOG[catKey];
-  const list = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
+  const C = CATALOG[catKey], list = catList();
+  const pool = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
+  const types = TYPES.map(t => t[0]).filter(t => pool.some(i => typesOf(i).includes(t)));
+  $('#catCount').textContent = list.length + (list.length > 1 ? ' modèles' : ' modèle');
+  $('#catKind').innerHTML = Object.keys(CATALOG).map(k => chip(k, k === catKey, CATALOG[k].title)).join('');
+  $('#catBrands').innerHTML = ['Toutes', ...new Set(C.items.map(i => i.brand))].map(b => chip(b, b === catBrand)).join('');
+  $('#catTypes').innerHTML = ['Tous', ...types].map(t => chip(t, t === catType)).join('');
   $('#catGrid').innerHTML = list.map((m, k) => `
-    <button class="vc" data-n="${C.items.indexOf(m)}" style="--k:${k}">
-      <span class="vc-img"><img src="${m.img}" alt="${m.brand} ${m.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+    <article class="vc" data-n="${C.items.indexOf(m)}" style="--k:${k}">
+      <button class="vc-img" data-open aria-label="Découvrir ${m.brand} ${m.name}"><img src="${m.img}" alt="${m.brand} ${m.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>
       ${m.spin ? '<span class="vc-360">360°</span>' : ''}
-      <span class="vc-txt"><small>${m.brand}</small><b>${m.name}</b><em>${m.cat}</em></span>
-      <span class="vc-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    </button>`).join('');
+      <div class="vc-txt"><small>${m.brand}</small><h3>${m.name}</h3><em>${m.cat}</em>
+        <dl>${specsOf(m).slice(0, 3).map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('')}</dl></div>
+      <div class="vc-act"><button data-open>Découvrir</button><button class="q" data-quote>Demander un devis</button></div>
+    </article>`).join('');
 }
 function closeCatalog() {
+  if (!catEl.classList.contains('on')) return;
   catEl.classList.remove('on');
   if (!vwEl.classList.contains('on')) lockPage(false);
   if (catFrom) catFrom.focus({ preventScroll: true });
 }
-$('#catBrands').addEventListener('click', e => {
-  const b = e.target.closest('.chipbtn'); if (!b) return;
-  catBrand = b.dataset.b;
-  $$('.chipbtn', $('#catBrands')).forEach(x => x.classList.toggle('on', x === b));
-  renderCatalog();
-});
+const refocus = (box, v) => { const b = $$('.chipbtn', $(box)).find(x => x.dataset.v === v); if (b) b.focus({ preventScroll: true }); };
+$('#catKind').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (b) { openCatalog(b.dataset.v); } });
+$('#catBrands').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (!b) return; catBrand = b.dataset.v; catType = 'Tous'; renderCatalog(); refocus('#catBrands', catBrand); });
+$('#catTypes').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (!b) return; catType = b.dataset.v; renderCatalog(); refocus('#catTypes', catType); });
 $('#catGrid').addEventListener('click', e => {
   const c = e.target.closest('.vc'); if (!c) return;
-  const C = CATALOG[catKey];
-  const list = C.items.filter(i => catBrand === 'Toutes' || i.brand === catBrand);
-  openViewer(list, list.indexOf(C.items[+c.dataset.n]));
+  const m = CATALOG[catKey].items[+c.dataset.n];
+  if (e.target.closest('[data-quote]')) return openForm({ besoin: 'Devis', marque: m.brand, modele: m.name });
+  if (e.target.closest('[data-open]')) { const list = catList(); openViewer(list, list.indexOf(m)); }
 });
 $('#catClose').onclick = closeCatalog;
 
@@ -63,12 +68,15 @@ function openViewer(list, i) {
   setTimeout(() => $('#vwClose').focus({ preventScroll: true }), 60);
 }
 function closeViewer() {
+  if (!vwEl.classList.contains('on')) return;
   vwEl.classList.remove('on');
   spin.token++;
   if (!catEl.classList.contains('on')) lockPage(false);
 }
 function showViewer() {
   const m = vwList[vwIdx];
+  setZoom(1);
+  $('#vwSpec').textContent = specsOf(m).map(([a, b]) => a + ' : ' + b).join('  ·  ');
   $('#vwBrand').textContent = m.brand;
   $('#vwName').textContent = m.name;
   $('#vwCat').textContent = m.cat;
@@ -136,6 +144,11 @@ function setFrame(f) {
   $('#vwDeg').textContent = Math.round((f - 1) * 10) + '°';
   $('#vwDial').style.transform = `rotate(${(f - 1) * 10}deg)`;
 }
+// Zoom ×1, ×1,5, ×2
+let zoom = 1;
+function setZoom(z) { zoom = z; stageV.style.setProperty('--z', z); $('#vwZoom b').textContent = '×' + String(z).replace('.', ','); }
+$('#vwZoom').onclick = () => setZoom(zoom === 1 ? 1.5 : zoom === 1.5 ? 2 : 1);
+
 // Glisser pour tourner (souris et doigt), avec élan
 stageV.addEventListener('pointerdown', e => {
   if (!spin.key) return;
@@ -170,8 +183,20 @@ $('#vwRotR').onclick = () => { if (spin.key) { spin.v = 0; spin.f += 3; setFrame
 $('#vwPrev').onclick = () => { vwIdx = (vwIdx - 1 + vwList.length) % vwList.length; vwEl.classList.remove('touched'); showViewer(); };
 $('#vwNext').onclick = () => { vwIdx = (vwIdx + 1) % vwList.length; vwEl.classList.remove('touched'); showViewer(); };
 $('#vwClose').onclick = closeViewer;
-$('#vwQuote').onclick = () => { closeViewer(); closeCatalog(); jump('rdv'); };
+$('#vwQuote').onclick = () => { const m = vwList[vwIdx]; openForm({ besoin: 'Devis', marque: m.brand, modele: m.name }); };
 
+// La touche Tab reste dans la fenêtre ouverte
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const box = vwEl.classList.contains('on') ? vwEl : catEl.classList.contains('on') ? catEl : growEl;
+  if (!box) return;
+  const f = $$('button,a[href],input', box).filter(x => x.offsetParent && !x.disabled);
+  if (!f.length) return;
+  const a = f[0], z = f[f.length - 1], cur = document.activeElement;
+  if (!box.contains(cur)) { e.preventDefault(); a.focus(); }
+  else if (e.shiftKey && cur === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
+}, true);
 addEventListener('keydown', e => {
   if (vwEl.classList.contains('on')) {
     if (e.key === 'Escape') closeViewer();
@@ -191,14 +216,35 @@ btn360.onclick = () => {
   if (m.spin) openViewer([{ brand: m.brand, name: m.name, cat: m.cat, url: m.url, img: m.img, spin: m.spin, spinNote: m.spinNote }], 0);
 };
 
-/* ---------- Agences : localisation réelle du siège (Zone 4) ---------- */
-const HQ_Q = 'SOCIDA, Avenue Amadou Thiam, Zone 4, Marcory, Abidjan';
-$('#hqBtn').onclick = e => {
-  const mapBox = $('.map'), live = $('#liveMap'), b = e.currentTarget;
-  if (mapBox.classList.contains('live')) { mapBox.classList.remove('live'); $('.lbl', b).textContent = 'Voir le siège sur la carte'; return; }
-  if (!live.firstChild) live.innerHTML = '<iframe title="Siège SOCIDA, Zone 4, Abidjan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' + encodeURIComponent(HQ_Q) + '&z=16&output=embed"></iframe>';
-  mapBox.classList.add('live');
-  $('.lbl', b).textContent = 'Revenir à la carte stylisée';
-};
+/* ---------- Agences : vraie carte interactive (Leaflet + OpenStreetMap) ----------
+   Chargée seulement quand la section approche. Si elle ne charge pas, le plan dessiné reste affiché. */
+const LF = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+let mapP = null, map = null; const pins = [];
+function loadMap() {
+  return mapP || (mapP = new Promise((ok, ko) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = LF + '.css'; css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.append(css);
+    const js = document.createElement('script'); js.src = LF + '.js'; js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = ''; js.onload = ok; js.onerror = ko; document.head.append(js);
+  }).then(() => {
+    map = L.map('liveMap', { scrollWheelZoom: false, zoomControl: true }).setView([5.2958, -3.984], 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    map.attributionControl.setPrefix('Leaflet');
+    AGENCES.forEach((g, i) => {
+      const icon = L.divIcon({ className: 'pin', html: '<i>' + (i + 1) + '</i>', iconSize: [34, 34], iconAnchor: [17, 17] });
+      pins[i] = L.marker(g.p, { icon, title: 'SOCIDA ' + g.t, alt: 'SOCIDA ' + g.t }).addTo(map)
+        .bindPopup('<b>SOCIDA ' + g.t + '</b><br>' + g.a + '<br>' + g.d + '<br>Lun – Ven 07h45 – 17h15, sam. 09h00 – 13h00<br><a href="' + telUrl(g.tel) + '">' + g.tel + '</a> · <a target="_blank" rel="noopener" href="' + routeUrl(g.p) + '">Itinéraire</a>')
+        .on('click', () => markAg(i));
+    });
+    $('.map').classList.add('live');
+  }));
+}
+function markAg(i) { $$('.ag-item').forEach((x, k) => x.classList.toggle('on', k === i)); $('#hqRoute').href = routeUrl(AGENCES[i].p); }
+function showAg(i) {
+  markAg(i);
+  loadMap().then(() => { map.invalidateSize(); map.setView(AGENCES[i].p, 16, { animate: !REDUCED }); pins[i].openPopup(); }).catch(() => open(routeUrl(AGENCES[i].p), '_blank', 'noopener'));
+  if (innerWidth <= 980) $('.map').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+}
+$('#agList').addEventListener('click', e => { if (e.target.closest('.ag-main')) showAg(+e.target.closest('.ag-item').dataset.ag); });
+$('#hqBtn').onclick = () => showAg(0);
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); loadMap().catch(() => {}); } }, { rootMargin: '600px' }).observe($('.map'));
 
 boot();
