@@ -694,3 +694,5 @@ body.in-show .talk-pop{order:2}
 .speed{transition:opacity .3s}
 body.past .speed{opacity:0}
 @media (max-width:820px){.beat.left .display.sm{font-size:5.8vw}}
+.lg[data-brand="Forland"] img{transform:none}
+@media (max-width:820px){.stage .beat.left:has(.lg){bottom:218px}}

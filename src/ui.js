@@ -38,7 +38,7 @@ const SERVICES = [
     more: [['Renault', 'Citadines, SUV, utilitaires'], ['Suzuki', 'Jimny, Swift, SUV'], ['Isuzu', 'Pick-up D-Max'], ['Geely', 'SUV thermiques et NEV']] },
   { k: 'vi', wide: true, t: 'Véhicules industriels', p: 'Utilitaires, camions, bus et chariots élévateurs pour faire tourner votre activité.',
     ico: '<path d="M2 16V6h11v10M13 9h4l4 4v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Manutention', 'Chariots élévateurs HELI']] },
+    more: [['Renault Trucks', 'Camions et tracteurs'], ['Chenglong', 'Poids lourds'], ['Isuzu Trucks', 'Porteurs légers et moyens'], ['Forland', 'Camions légers'], ['Manutention', 'Chariots élévateurs HELI']] },
   { k: 'jc', site: 'https://www.jumbocar-ci.com/', logo: 'home_brands/huPBoHXcpnm2wEMLI1hFkQtsXDliJ65D4xzDdEbA.png', img: SP + 'header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', gal: ['header_images/thKKBzBg5wCPyvzR7bd2dYZhv8ujpFncavNtjOGA.jpg', 'location_gammes/W3mK6s5jx4VsdZVLot5XJEF5MpH59KNfvOwed11M.jpg', 'location_gammes/g4vw0SkVPCFawg4WXTKoWr89jRLcXob2db7sdMqj.jpg', 'location_gammes/IFy4lOF9QdqGprGoceI9rl0s2XYcK2BhGbP4sNtI.jpg'], t: 'Jumbo Car', p: 'Location courte durée, pour un séjour, un événement ou un besoin ponctuel.',
     ico: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
     more: [['Durée', 'Jour, semaine, mois'], ['Pour qui', 'Particuliers et entreprises'], ['Usage', 'Tourisme, mission, événement']] },

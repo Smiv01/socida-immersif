@@ -182,7 +182,7 @@ const CATALOG = {
     ],
   },
   vi: {
-    title: 'Véhicules industriels', lead: 'Camions, tracteurs et porteurs Renault Trucks, Chenglong et Isuzu pour le transport, le BTP et la logistique.',
+    title: 'Véhicules industriels', lead: 'Camions, tracteurs et porteurs Renault Trucks, Chenglong, Isuzu et Forland pour le transport, le BTP et la logistique.',
     cover: RT + '2026-06/p46437.jpg',
     items: [
       { brand: 'Renault Trucks', name: 'T', cat: 'Tracteur longue distance', img: RT + '2026-06/p46437.jpg', url: 'https://www.renault-trucks.fr/product/renault-trucks-t' },
@@ -199,6 +199,9 @@ const CATALOG = {
       { brand: 'Isuzu Trucks', name: 'Série F', cat: 'Camion poids moyen', img: 'https://i.imgur.com/1mpHJZC.jpg', url: 'https://isuzu-cotedivoire.com/serie-f/' },
       { brand: 'Isuzu Trucks', name: 'Série C&E', cat: 'Camion poids lourd', img: 'https://i.imgur.com/WZYuTTy.jpg', url: 'https://isuzu-cotedivoire.com/serie-ce/' },
       { brand: 'Isuzu Trucks', name: 'Série Bus', cat: 'Bus', img: 'https://i.imgur.com/bTfbQtr.jpg', url: 'https://isuzu-cotedivoire.com/serie-bus/' },
+      // Photos du site officiel Forland Malaisie. Gamme ivoirienne à confirmer par SOCIDA, donc pas de chiffres.
+      { brand: 'Forland', name: 'T5', cat: 'Mini-camion plateau', img: 'https://forland.com.my/wp-content/uploads/2026/03/DSC02046-2-1536x1024.jpg', url: 'https://forland.com.my/t5/' },
+      { brand: 'Forland', name: 'L7', cat: 'Camion léger', img: 'https://forland.com.my/wp-content/uploads/2026/05/Untitled-design-63-1-600x600.png', url: 'https://forland.com.my/l7/' },
     ],
   },
 };
