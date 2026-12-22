@@ -592,16 +592,16 @@ async function boot() {
   showModel(0);
   updateBeats(0);
   // on n'attend que la première photo et la suivante : les autres arrivent en arrière-plan
-  const list = SCENES.slice(0, 2).map(s => s.src);
+  const list = SCENES.slice(0, 2);
   let done = 0;
   const step = () => { done++; bar.style.transform = `scaleX(${(done / list.length).toFixed(3)})`; };
   await Promise.race([
-    Promise.all(list.map(src => preload(src).then(step))),
+    Promise.all(list.map(s => loadBg(s.img, s.src).then(step))),
     new Promise(r => setTimeout(r, 6000)),
   ]);
-  SCENES.forEach(s => { s.img.src = s.src; });
-  outroEl.firstChild.src = OUTRO;
-  loopEl.firstChild.src = LOOP;
+  SCENES.slice(2).forEach(s => loadBg(s.img, s.src));
+  loadBg(outroEl.firstChild, OUTRO);
+  loadBg(loopEl.firstChild, LOOP);
   if (document.fonts) await document.fonts.ready;
   bar.style.transform = 'scaleX(1)';
   measure();

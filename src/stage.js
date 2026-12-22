@@ -10,7 +10,33 @@ const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const IS_MOBILE = matchMedia('(max-width: 820px)').matches || matchMedia('(pointer: coarse)').matches;
 
-const WM = (file, w = IS_MOBILE ? 1280 : 1920) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + w;
+/* Adresse directe des photos Wikimedia. L'ancienne adresse (Special:FilePath) est limitée
+   par Wikimedia (erreur 429) et laissait les fonds noirs : elle ne sert plus que de secours. */
+const WM_DIR = {
+  'Le Plateau depuis le Pont ADO – Abidjan.jpg': 'c/c8',
+  'Boulevard Jean-Baptiste Mockey – Gonzagueville Abidjan 1.jpg': '7/79',
+  'Abidjan la nuit 6.jpg': 'c/c3',
+  'Abidjan depuis le Liva Novotel.jpg': 'c/c9',
+  'Abidjan la nuit 5.jpg': '8/80',
+};
+const ALT = {};
+const WM = file => {
+  const n = encodeURIComponent(file.replace(/ /g, '_'));
+  const at = w => 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + WM_DIR[file] + '/' + n + '/' + w + 'px-' + n;
+  const first = at(IS_MOBILE ? 1280 : 1920);
+  ALT[first] = [first, at(IS_MOBILE ? 960 : 1280), 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=1280'];
+  return first;
+};
+/* Charge une photo de fond et réessaie (autre taille, puis secours) si le serveur refuse */
+function loadBg(img, src) {
+  const list = ALT[src] || [src], wait = [400, 1500, 4000, 8000, 15000, 30000, 60000];
+  let n = 0;
+  return new Promise(res => {
+    img.onload = () => { img.classList.remove('ko'); res(img); };
+    img.onerror = () => { if (n >= wait.length) return res(img); const d = wait[n++]; setTimeout(() => { img.src = list[n % list.length]; }, d); };
+    img.src = src;
+  });
+}
 const SZ = 'https://www.suzuki-ci.com/uploads/modeles/';
 const GL = 'https://geely.ci/wp-content/uploads/';
 const RN = 'https://www.renault-ci.com/CountriesData/Cote_dIvoire/images/cars/HELIOS/';

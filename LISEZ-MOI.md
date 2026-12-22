@@ -32,6 +32,9 @@ Après chaque modification, régénérez `index.html` avec : `node build.mjs`
 - `FORM_ENDPOINT` : adresse qui reçoit les demandes. Tant qu'elle est vide, le visiteur envoie lui-même un email déjà rédigé.
 - Dans `src/template.html`, retirer la ligne `noindex` pour apparaître sur Google.
 
+## Photos de fond
+Les photos d’Abidjan sont chargées depuis Wikimedia Commons. Pour ne plus dépendre de ce serveur, il faudra les copier dans le dossier du site avant une vraie mise en service.
+
 ## À faire confirmer par SOCIDA
 - Forland : la marque et son logo figurent sur la page Atelier de socida-ci.com, mais les modèles vendus en Côte d'Ivoire n'y sont pas listés. Le T5 et le L7 affichés viennent du site officiel Forland Malaisie (photos avec volant à droite).
 - La marque HELI (chariots élévateurs) : citée par l'annuaire Go Africa, absente du site officiel.
